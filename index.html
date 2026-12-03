@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maheshh K — Video Editor</title>
+<meta name="description" content="Maheshh K — full-time video editor. Promotional films, after movies and motion graphics, crafted in Adobe Creative Cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ================= EDIT THESE ================= */
+:root{
+  --bg-photo: url("setup.jpg");     /* hero background: your editing setup */
+  --accent: #e8b04b;                /* accent colour */
+}
+/* ============================================== */
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:#0a0a0b;color:#ececec;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.mono{font-family:"JetBrains Mono",monospace}
+.serif{font-family:"Playfair Display",serif;font-weight:400}
+
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;transition:.35s}
+nav.solid{background:#0a0a0bee;backdrop-filter:blur(10px);padding:14px 6vw;border-bottom:1px solid #1f1f22}
+.logo{font-weight:600;letter-spacing:4px;font-size:13px;text-transform:uppercase}
+.logo b{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:30px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+nav ul a{opacity:.65;transition:.2s;position:relative}
+nav ul a:hover,nav ul a.active{opacity:1;color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+/* ---------- HERO (camera viewfinder) ---------- */
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 6vw 14vh}
+.hero-bg{position:absolute;inset:0;background:var(--bg-photo) center 55%/cover no-repeat,#16161a;transform:scale(1.1);animation:kenburns 20s ease-out forwards}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes kenburns{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to right,#0a0a0bd9 0%,#0a0a0b80 40%,transparent 70%),linear-gradient(to top,#0a0a0b 0%,#0a0a0b99 40%,#0a0a0b22 75%,#0a0a0b88)}
+/* letterbox bars */
+.bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:3;animation:bars 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}
+.bar.t{top:0}.bar.b{bottom:0}
+@keyframes bars{to{height:7vh}}
+/* viewfinder overlay */
+.vf{position:absolute;inset:11vh 4vw;z-index:2;pointer-events:none;font-size:11px;letter-spacing:1px;color:#fffc}
+.vf i{position:absolute;width:28px;height:28px;border:1px solid #fff9}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.vf .rec{position:absolute;top:10px;left:44px;display:flex;align-items:center;gap:8px}
+.vf .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:0}}
+.vf .tc{position:absolute;top:10px;right:44px}
+.vf .info{position:absolute;bottom:10px;right:44px;opacity:.7}
+.hero-text{position:relative;z-index:4;max-width:900px}
+.hero small{color:var(--accent);letter-spacing:5px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(46px,8.5vw,124px);line-height:.95;margin:14px 0 18px}
+.hero h1 i{color:var(--accent)}
+.hero p{max-width:500px;opacity:.75;font-size:16px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border:1px solid var(--accent);color:var(--accent);font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:.25s;cursor:pointer;background:none;font-family:inherit}
+.btn:hover,.btn.fill{background:var(--accent);color:#000}
+.btn.fill:hover{background:transparent;color:var(--accent)}
+.scroll-hint{position:absolute;bottom:10vh;left:50%;z-index:4;width:1px;height:50px;background:linear-gradient(var(--accent),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{overflow:hidden;border-block:1px solid #1f1f22;padding:22px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 30s linear infinite;font-size:clamp(22px,3vw,36px)}
+.marquee span{margin:0 28px;opacity:.85}
+.marquee span.dot{color:var(--accent);margin:0}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- STATS ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:70px 6vw;text-align:center}
+.stats b{display:block;font-size:clamp(36px,5vw,60px);font-weight:400;color:var(--accent)}
+.stats span{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.55}
+
+/* ---------- WORK SECTIONS ---------- */
+section{padding:110px 6vw}
+.head{display:flex;align-items:flex-end;gap:20px;margin-bottom:44px;border-bottom:1px solid #1f1f22;padding-bottom:20px;flex-wrap:wrap}
+.head .num{color:var(--accent);font-size:12px;margin-bottom:10px}
+.head h2{font-size:clamp(34px,5vw,64px);line-height:1}
+.head p{margin-left:auto;opacity:.5;font-size:14px;max-width:340px;text-align:right}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{cursor:pointer}
+.card.big{grid-column:span 2;grid-row:span 2}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#16161a}
+.card.big .thumb{aspect-ratio:auto;height:calc(100% - 70px)}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(55%) brightness(.85)}
+.card:hover img,.card:hover .thumb video{transform:scale(1.07);filter:none}
+.card.previewing .play{opacity:0!important}
+.thumb .dur{position:absolute;bottom:10px;right:10px;font-size:11px;background:#000b;padding:2px 8px}
+.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.35s}
+.play::after{content:"";width:70px;height:70px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;transform:scale(.6);transition:.35s}
+.card:hover .play{opacity:1}.card:hover .play::after{transform:scale(1)}
+.card h3{font-size:17px;font-weight:500;margin-top:14px}
+.card .meta{font-size:11px;opacity:.5;letter-spacing:1.5px;text-transform:uppercase}
+
+/* ---------- COLOUR GRADE SLIDER ---------- */
+.grade{background:#0f0f11}
+.compare{position:relative;aspect-ratio:21/9;overflow:hidden;user-select:none;cursor:ew-resize;background:#16161a}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .raw{filter:saturate(.35) contrast(.7) brightness(1.15)}
+.compare .graded{filter:saturate(1.25) contrast(1.15) sepia(.15);clip-path:inset(0 0 0 50%)}
+.compare .line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);transform:translateX(-1px)}
+.compare .line::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--accent);color:#000;display:grid;place-items:center;font-size:18px}
+.compare .lbl{position:absolute;top:16px;font-size:11px;letter-spacing:2px;background:#000a;padding:4px 10px}
+.compare .lbl.l{left:16px}.compare .lbl.r{right:16px;color:var(--accent)}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:5fr 6fr;gap:70px;align-items:center}
+.about .photo{position:relative}
+.about .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#16161a;filter:grayscale(30%)}
+.about .photo::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--accent);z-index:-1}
+.about h2{font-size:clamp(34px,4vw,52px);line-height:1.1;margin-bottom:22px}
+.about p{opacity:.72;margin-bottom:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;list-style:none}
+.tools li{border:1px solid #2c2c30;padding:7px 15px;font-size:12px;letter-spacing:1px;transition:.2s}
+.tools li:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- PROCESS ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1f1f22;border:1px solid #1f1f22}
+.step{background:#0a0a0b;padding:34px 28px;transition:.3s}
+.step:hover{background:#111114}
+.step .mono{color:var(--accent);font-size:12px}
+.step h3{font-size:22px;margin:14px 0 10px}
+.step p{font-size:14px;opacity:.6}
+
+/* ---------- CLIENTS & TESTIMONIALS ---------- */
+.clients{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 60px;padding:10px 0 70px;opacity:.45}
+.clients span{font-size:22px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.quote{border:1px solid #1f1f22;padding:34px}
+.quote p{font-size:19px;line-height:1.5;margin-bottom:22px}
+.quote p::before{content:"“";color:var(--accent);font-size:50px;line-height:0;vertical-align:-20px;margin-right:4px}
+.quote b{font-size:13px;font-weight:500}
+.quote span{display:block;font-size:12px;opacity:.5}
+
+/* ---------- CONTACT ---------- */
+.contact{text-align:center;padding:150px 6vw}
+.contact small{color:var(--accent);letter-spacing:5px;font-size:12px;text-transform:uppercase}
+.contact h2{font-size:clamp(44px,8vw,110px);line-height:1;margin:18px 0 26px}
+.contact h2 i{color:var(--accent)}
+.contact a.mail{font-size:clamp(18px,2.5vw,28px);border-bottom:1px solid var(--accent);padding-bottom:4px;transition:.2s}
+.contact a.mail:hover{color:var(--accent)}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;margin-top:46px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.social a{opacity:.6;transition:.2s}.social a:hover{opacity:1;color:var(--accent)}
+footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12px;opacity:.4;border-top:1px solid #1f1f22}
+
+/* floating hire button */
+.hire{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--accent);color:#000;padding:13px 20px;border-radius:40px;font-size:13px;font-weight:600;box-shadow:0 10px 30px #0008;transform:translateY(120px);transition:.4s}
+.hire.show{transform:none}
+.hire::before{content:"";width:8px;height:8px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 4px #1a7f3733}
+
+/* video popup */
+.modal{position:fixed;inset:0;background:#000f;display:none;place-items:center;z-index:200}
+.modal.open{display:grid}
+.modal iframe,.modal video{width:min(1200px,92vw);aspect-ratio:16/9;border:0;background:#000}
+.modal .x{position:absolute;top:18px;right:28px;font-size:38px;cursor:pointer;background:none;border:0;color:#fff}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .grid,.quotes{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;gap:50px}
+  .stats{grid-template-columns:1fr 1fr}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:18px;background:#0a0a0b;padding:24px 6vw;border-bottom:1px solid #1f1f22}
+  nav ul.open{display:flex}
+  .menu-btn{display:block}
+}
+@media(max-width:640px){
+  .grid,.quotes,.steps{grid-template-columns:1fr}
+  .card.big{grid-column:auto;grid-row:auto}.card.big .thumb{aspect-ratio:16/9;height:auto}
+  .head p{margin-left:0;text-align:left}
+  .vf .info{display:none}
+  .compare{aspect-ratio:4/3}
+  footer{flex-direction:column;gap:6px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar{height:7vh}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Maheshh<b>.</b>K</a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+  <ul>
+    <li><a href="#promotion">Promotion</a></li>
+    <li><a href="#aftermovies">After Movies</a></li>
+    <li><a href="#motion">Motion Graphics</a></li>
+    <li><a href="#grade">Colour</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <!-- OPTIONAL SHOWREEL: put showreel.mp4 in the folder and remove the two comment marks on the next line -->
+  <!-- <video src="showreel.mp4" autoplay muted loop playsinline></video> -->
+  <div class="bar t"></div><div class="bar b"></div>
+  <div class="vf mono">
+    <i></i><i></i><i></i><i></i>
+    <span class="rec">REC</span>
+    <span class="tc" id="tc">00:00:00:00</span>
+    <span class="info">4K · 24FPS · ISO 800 · f/1.8</span>
+  </div>
+  <div class="hero-text">
+    <small>Maheshh K · Full-Time Video Editor</small>
+    <h1 class="serif">Stories told<br>in <i>frames.</i></h1>
+    <p>I edit promotional films, event after-movies and motion graphics that make people stop scrolling — cut, graded and animated in Adobe Creative Cloud.</p>
+    <div class="cta">
+      <button class="btn fill" onclick="openShowreel()">▶ Watch Showreel</button>
+      <a href="#promotion" class="btn">View Work</a>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</header>
+
+<div class="marquee serif"><div id="mq"></div></div>
+
+<div class="stats">
+  <div class="reveal"><b class="serif" data-count="120">0</b><span>Projects delivered</span></div>
+  <div class="reveal"><b class="serif" data-count="5">0</b><span>Years editing</span></div>
+  <div class="reveal"><b class="serif" data-count="60">0</b><span>Happy clients</span></div>
+  <div class="reveal"><b class="serif" data-count="2" data-suffix="M+">0</b><span>Views generated</span></div>
+</div>
+
+<!-- ================= WORK ================= -->
+<section id="promotion">
+  <div class="head reveal"><div><div class="num mono">01 / 03</div><h2 class="serif">Promotion</h2></div><p>Brand films, product ads & commercials built to sell.</p></div>
+  <div class="grid" data-section="promotion"></div>
+</section>
+
+<section id="aftermovies">
+  <div class="head reveal"><div><div class="num mono">02 / 03</div><h2 class="serif">After Movies</h2></div><p>Festivals, weddings, concerts & events — relived in minutes.</p></div>
+  <div class="grid" data-section="aftermovies"></div>
+</section>
+
+<section id="motion">
+  <div class="head reveal"><div><div class="num mono">03 / 03</div><h2 class="serif">Motion Graphics</h2></div><p>Logo reveals, titles, kinetic type & explainers.</p></div>
+  <div class="grid" data-section="motion"></div>
+</section>
+
+<!-- ================= COLOUR GRADE ================= -->
+<section id="grade" class="grade">
+  <div class="head reveal"><div><div class="num mono">Colour</div><h2 class="serif">From flat to <i>film.</i></h2></div><p>Drag the line — raw footage vs. the final grade in Lumetri Color.</p></div>
+  <!-- Replace both images with your own RAW and GRADED frames (same shot) -->
+  <div class="compare reveal" id="compare">
+    <img class="raw" src="https://picsum.photos/seed/gradeframe/1600/700" alt="Raw footage">
+    <img class="graded" src="https://picsum.photos/seed/gradeframe/1600/700" alt="Graded footage">
+    <div class="line"></div>
+    <span class="lbl l mono">RAW / LOG</span><span class="lbl r mono">GRADED</span>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about">
+  <div class="photo reveal"><img src="my-photo.jpg" alt="Portrait of Maheshh K"></div>
+  <div class="reveal">
+    <small class="mono" style="color:var(--accent);font-size:12px">ABOUT ME</small>
+    <h2 class="serif">Hi, I'm Maheshh K —<br>I make moments move.</h2>
+    <p>I'm a full-time video editor and cinematographer. I help brands, event organisers and creators turn raw footage into films people watch till the very end.</p>
+    <p>My whole workflow lives in Adobe Creative Cloud — editing in Premiere Pro, motion graphics in After Effects, colour in Lumetri, sound in Audition — so every project goes from timeline to final export with one consistent look.</p>
+    <ul class="tools">
+      <li>Adobe Premiere Pro</li><li>Adobe After Effects</li><li>Adobe Photoshop</li><li>Adobe Audition</li><li>Adobe Lightroom</li><li>Adobe Media Encoder</li><li>Lumetri Color</li><li>Sound Design</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section style="padding-top:20px">
+  <div class="head reveal"><div><div class="num mono">How I work</div><h2 class="serif">The Process</h2></div></div>
+  <div class="steps reveal">
+    <div class="step"><span class="mono">01</span><h3 class="serif">Brief</h3><p>We talk about your goal, audience and the feeling the film should leave.</p></div>
+    <div class="step"><span class="mono">02</span><h3 class="serif">Shoot</h3><p>Planned shot list, cinematic lighting and camera movement on the day.</p></div>
+    <div class="step"><span class="mono">03</span><h3 class="serif">Edit</h3><p>Story-first cut, music, sound design, motion graphics and colour.</p></div>
+    <div class="step"><span class="mono">04</span><h3 class="serif">Deliver</h3><p>Final files for YouTube, Reels, ads and big screen — on time.</p></div>
+  </div>
+</section>
+
+<!-- ================= CLIENTS & TESTIMONIALS ================= -->
+<section style="padding-top:40px">
+  <div class="clients serif">
+    <span>Brand One</span><span>Studio Co</span><span>FestX</span><span>Urban Café</span><span>Nova</span>
+  </div>
+  <div class="quotes">
+    <div class="quote reveal"><p class="serif">Our after movie got more views than the whole event's marketing. Absolutely unreal work.</p><b>Client Name</b><span>Event Organiser</span></div>
+    <div class="quote reveal"><p class="serif">Understood our brand in one meeting. The promo felt premium and sold out the launch.</p><b>Client Name</b><span>Founder, Brand</span></div>
+    <div class="quote reveal"><p class="serif">Fast, creative, and the colour grade made everything look like a movie.</p><b>Client Name</b><span>Marketing Head</span></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact reveal">
+  <small>Available for projects</small>
+  <h2 class="serif">Let's make<br>something <i>cinematic.</i></h2>
+  <a class="mail" href="mailto:mxheshhk@gmail.com">mxheshhk@gmail.com</a>
+  <div class="social">
+    <a href="https://www.instagram.com/mxheshh_k11/" target="_blank" rel="noopener">Instagram · @mxheshh_k11</a>
+    <a href="https://wa.me/919370863774" target="_blank" rel="noopener">WhatsApp · +91 93708 63774</a>
+    <a href="mailto:mxheshhk@gmail.com">Email</a>
+  </div>
+</section>
+
+<footer><span>© <span id="yr"></span> Maheshh K</span><span class="mono">Edited in Adobe Creative Cloud</span></footer>
+
+<!-- WhatsApp: country code + number, no + -->
+<a class="hire" id="hire" href="https://wa.me/919370863774?text=Hi%20Maheshh%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Available — Hire me</a>
+
+<div class="modal" id="modal">
+  <button class="x" onclick="closeVideo()" aria-label="Close">×</button>
+  <div id="slot"></div>
+</div>
+
+<script>
+/* ==========================================================
+   1) YOUR VIDEOS
+   Put your exported .mp4 files in the "videos" folder, then write
+   the file name here, e.g.  file: "videos/cafe-promo.mp4"
+   - The thumbnail is taken from the video itself (frame at 1 sec)
+     and it plays a silent preview when someone hovers over it.
+   - Length is detected automatically.
+   - Optional: thumb: "videos/cafe-promo.jpg" for your own thumbnail.
+   - Later, if you upload to YouTube, use  youtube: "ID"  instead of file.
+   The FIRST video in each list shows big (featured).
+   ========================================================== */
+const SHOWREEL = { file: "videos/showreel.mp4" };   // your showreel
+
+const videos = {
+  promotion: [
+    { title: "Brand Film — Café Name",  meta: "Commercial · 2026", file: "videos/promo-1.mp4" },
+    { title: "Product Launch Ad",       meta: "Promo · 2026",      file: "videos/promo-2.mp4" },
+    { title: "Fashion Lookbook",        meta: "Brand · 2025",      file: "videos/promo-3.mp4" },
+    { title: "Real Estate Walkthrough", meta: "Promo · 2025",      file: "videos/promo-4.mp4" },
+    { title: "Restaurant Reel",         meta: "Social · 2025",     file: "videos/promo-5.mp4" },
+  ],
+  aftermovies: [
+    { title: "Music Festival 2026",     meta: "After Movie",       file: "videos/after-1.mp4" },
+    { title: "Wedding Highlights",      meta: "After Movie",       file: "videos/after-2.mp4" },
+    { title: "College Fest",            meta: "After Movie",       file: "videos/after-3.mp4" },
+    { title: "Corporate Summit",        meta: "After Movie",       file: "videos/after-4.mp4" },
+    { title: "Marathon 2025",           meta: "After Movie",       file: "videos/after-5.mp4" },
+  ],
+  motion: [
+    { title: "Logo Reveal Pack",        meta: "Motion Graphics",   file: "videos/motion-1.mp4" },
+    { title: "Kinetic Typography",      meta: "Motion Graphics",   file: "videos/motion-2.mp4" },
+    { title: "Explainer Animation",     meta: "Motion Graphics",   file: "videos/motion-3.mp4" },
+    { title: "Title Sequence",          meta: "Motion Graphics",   file: "videos/motion-4.mp4" },
+    { title: "Social Media Templates",  meta: "Motion Graphics",   file: "videos/motion-5.mp4" },
+  ],
+};
+
+/* 2) Words that scroll under the hero */
+const services = ["Cinematography","Video Editing","Colour Grading","Motion Graphics","After Movies","Brand Films","Drone","Reels"];
+
+/* ---------------- build page ---------------- */
+let n = 0;
+document.querySelectorAll(".grid").forEach(grid => {
+  videos[grid.dataset.section].forEach((v, i) => {
+    n++;
+    const c = document.createElement("div");
+    c.className = "card reveal" + (i === 0 ? " big" : "");
+    c.style.transitionDelay = (i % 3) * 0.1 + "s";
+    const fallback = `https://picsum.photos/seed/frame${n}/1000/560`;
+    let media;
+    if (v.thumb) media = `<img src="${v.thumb}" alt="${v.title}" loading="lazy">`;
+    else if (v.youtube) media = `<img src="https://img.youtube.com/vi/${v.youtube}/maxresdefault.jpg" alt="${v.title}" loading="lazy">`;
+    else if (v.file) media = `<video src="${v.file}#t=1" muted loop playsinline preload="metadata"></video>`;
+    else media = `<img src="${fallback}" alt="${v.title}" loading="lazy">`;
+    c.innerHTML = `<div class="thumb">${media}<div class="play"></div><span class="dur mono" ${v.dur ? "" : "hidden"}>${v.dur || ""}</span></div>
+                   <h3>${v.title}</h3><div class="meta">${v.meta}</div>`;
+    const vid = c.querySelector(".thumb video");
+    if (vid) {
+      const dur = c.querySelector(".dur");
+      vid.addEventListener("loadedmetadata", () => {
+        if (!v.dur && isFinite(vid.duration)) { const s = Math.round(vid.duration); dur.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; dur.hidden = false; }
+      });
+      // file not added yet -> show a placeholder picture instead
+      vid.addEventListener("error", () => { vid.outerHTML = `<img src="${fallback}" alt="${v.title}">`; v.missing = true; });
+      c.addEventListener("mouseenter", () => { if (!v.missing) { c.classList.add("previewing"); vid.play().catch(()=>{}); } });
+      c.addEventListener("mouseleave", () => { c.classList.remove("previewing"); if (!v.missing) { vid.pause(); vid.currentTime = 1; } });
+    }
+    c.onclick = () => openVideo(v);
+    grid.appendChild(c);
+  });
+});
+
+const mqHTML = services.map(s => `<span>${s}</span><span class="dot">✦</span>`).join("");
+document.getElementById("mq").innerHTML = mqHTML + mqHTML;
+
+/* ---------------- video popup ---------------- */
+const modal = document.getElementById("modal"), slot = document.getElementById("slot");
+function openVideo(v){
+  if (v.youtube) slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.youtube}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  else if (v.file && !v.missing) slot.innerHTML = `<video src="${v.file}" controls autoplay playsinline></video>`;
+  else { alert("This video isn't added yet. Put the .mp4 in the videos folder with the name used in the videos list."); return; }
+  const el = slot.querySelector("video");
+  if (el) el.onerror = () => { closeVideo(); v.missing = true; alert("Video file not found: " + v.file); };
+  modal.classList.add("open"); document.body.style.overflow = "hidden";
+}
+function openShowreel(){ openVideo(SHOWREEL); }
+function closeVideo(){ slot.innerHTML = ""; modal.classList.remove("open"); document.body.style.overflow = ""; }
+modal.onclick = e => { if (e.target === modal) closeVideo(); };
+addEventListener("keydown", e => e.key === "Escape" && closeVideo());
+
+/* ---------------- running timecode ---------------- */
+const t0 = performance.now(), tc = document.getElementById("tc"), p = x => String(x).padStart(2, "0");
+(function tick(){
+  const f = Math.floor((performance.now() - t0) / (1000/24));
+  tc.textContent = `${p(Math.floor(f/86400))}:${p(Math.floor(f/1440)%60)}:${p(Math.floor(f/24)%60)}:${p(f%24)}`;
+  requestAnimationFrame(tick);
+})();
+
+/* ---------------- before / after slider ---------------- */
+const cmp = document.getElementById("compare"), graded = cmp.querySelector(".graded"), line = cmp.querySelector(".line");
+function setCmp(x){
+  const r = cmp.getBoundingClientRect(), pct = Math.min(100, Math.max(0, (x - r.left) / r.width * 100));
+  graded.style.clipPath = `inset(0 0 0 ${pct}%)`; line.style.left = pct + "%";
+}
+let drag = false;
+cmp.addEventListener("pointerdown", e => { drag = true; cmp.setPointerCapture(e.pointerId); setCmp(e.clientX); });
+cmp.addEventListener("pointermove", e => drag && setCmp(e.clientX));
+cmp.addEventListener("pointerup", () => drag = false);
+
+/* ---------------- scroll effects ---------------- */
+const nav = document.getElementById("nav"), hire = document.getElementById("hire"), links = [...document.querySelectorAll("nav ul a")];
+addEventListener("scroll", () => {
+  nav.classList.toggle("solid", scrollY > 80);
+  hire.classList.toggle("show", scrollY > innerHeight * .8);
+  let cur = "";
+  document.querySelectorAll("section[id]").forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.id; });
+  links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}, {passive:true});
+links.forEach(a => a.addEventListener("click", () => document.querySelector("nav ul").classList.remove("open")));
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("show");
+  e.target.querySelectorAll("[data-count]").forEach(countUp);
+  if (e.target.dataset.count) countUp(e.target);
+  io.unobserve(e.target);
+}), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+function countUp(el){
+  if (el.done) return; el.done = true;
+  const end = +el.dataset.count, suf = el.dataset.suffix || "+", t = performance.now();
+  (function step(now){
+    const k = Math.min(1, (now - t) / 1600);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf;
+    if (k < 1) requestAnimationFrame(step);
+  })(t);
+}
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
