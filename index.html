@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maheshh K — Video Editor</title>
-<meta name="description" content="Maheshh K — full-time video editor. Promotional films, after movies and motion graphics, crafted in Adobe Creative Cloud.">
+<meta name="description" content="Maheshh K — full-time video editor. Watch promotional reels and event aftermovies, from fashion campaigns to motorsport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,6 @@ nav ul a:hover,nav ul a.active{opacity:1;color:var(--accent)}
 /* ---------- HERO (camera viewfinder) ---------- */
 .hero{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 6vw 14vh}
 .hero-bg{position:absolute;inset:0;background:var(--bg-photo) center 55%/cover no-repeat,#16161a;transform:scale(1.1);animation:kenburns 20s ease-out forwards}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @keyframes kenburns{to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to right,#0a0a0bd9 0%,#0a0a0b80 40%,transparent 70%),linear-gradient(to top,#0a0a0b 0%,#0a0a0b99 40%,#0a0a0b22 75%,#0a0a0b88)}
 /* letterbox bars */
@@ -92,20 +91,33 @@ section{padding:110px 6vw}
 .head h2{font-size:clamp(34px,5vw,64px);line-height:1}
 .head p{margin-left:auto;opacity:.5;font-size:14px;max-width:340px;text-align:right}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.card{cursor:pointer}
-.card.big{grid-column:span 2;grid-row:span 2}
-.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#16161a}
-.card.big .thumb{aspect-ratio:auto;height:calc(100% - 70px)}
-.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(55%) brightness(.85)}
-.card:hover img,.card:hover .thumb video{transform:scale(1.07);filter:none}
-.card.previewing .play{opacity:0!important}
-.thumb .dur{position:absolute;bottom:10px;right:10px;font-size:11px;background:#000b;padding:2px 8px}
-.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.35s}
-.play::after{content:"";width:70px;height:70px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;transform:scale(.6);transition:.35s}
-.card:hover .play{opacity:1}.card:hover .play::after{transform:scale(1)}
-.card h3{font-size:17px;font-weight:500;margin-top:14px}
-.card .meta{font-size:11px;opacity:.5;letter-spacing:1.5px;text-transform:uppercase}
+#promotion{padding-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;align-items:start}
+.reels{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.4vw,24px)}
+.card{display:block;border:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#16161a}
+.reels .thumb{aspect-ratio:9/16}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0009);transition:opacity .3s}
+.thumb .dur,.play{position:absolute;z-index:1;transition:opacity .3s}
+.thumb .dur{bottom:15px;right:14px;font-size:12px;text-shadow:0 1px 4px #000}
+.play{bottom:10px;left:12px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #fffc;border-radius:50%;background:#0005}
+.play::after{content:"";border:5px solid transparent;border-left:8px solid white;margin-right:-8px}
+.card.previewing :is(.play,.dur),.card.previewing .thumb::after{opacity:0}
+.card .title{display:block;font-size:17px;font-weight:500;margin-top:12px;transition:color .2s}
+.card:is(:hover,:focus-visible) .title{color:var(--accent)}
+.card .meta{display:block;font-size:11px;color:#aaa;letter-spacing:1.5px;text-transform:uppercase}
+.reel-nav{display:none}
+@media(max-width:1040px){
+  .reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(62vw,250px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reels .card{scroll-snap-align:start}
+  .reel-nav{display:flex;gap:10px;margin-left:auto}
+  .reel-nav button{width:42px;height:42px;border:1px solid #555;border-radius:50%;background:none;color:var(--accent);font-size:20px;cursor:pointer}
+  .reel-nav button:disabled{opacity:.35;cursor:default}
+  #promotion .head p{display:none}
+}
 
 /* ---------- COLOUR GRADE SLIDER ---------- */
 .grade{background:#0f0f11}
@@ -164,17 +176,19 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
 .hire::before{content:"";width:8px;height:8px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 4px #1a7f3733}
 
 /* video popup */
-.modal{position:fixed;inset:0;background:#000f;display:none;place-items:center;z-index:200}
-.modal.open{display:grid}
-.modal iframe,.modal video{width:min(1200px,92vw);aspect-ratio:16/9;border:0;background:#000}
-.modal .x{position:absolute;top:18px;right:28px;font-size:38px;cursor:pointer;background:none;border:0;color:#fff}
+body:has(.modal[open]){overflow:hidden}
+.modal{margin:auto;background:#000;border:0;color:#fff;max-width:96vw;max-height:none}
+.modal::backdrop{background:#060607f5}
+.modal video{display:block;width:auto;height:auto;max-width:min(1440px,96vw);max-height:calc(100dvh - 112px);object-fit:contain}
+.modal .x{position:fixed;top:6px;right:2vw;font-size:34px;width:44px;height:44px;cursor:pointer;background:none;border:0;color:#fff}
+.modal p{padding:20px}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.show{opacity:1;transform:none}
 
 @media(max-width:900px){
-  .grid,.quotes{grid-template-columns:1fr 1fr}
+  #aftermovies .grid,.quotes{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .about{grid-template-columns:1fr;gap:50px}
   .stats{grid-template-columns:1fr 1fr}
@@ -183,12 +197,88 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
   .menu-btn{display:block}
 }
 @media(max-width:640px){
-  .grid,.quotes,.steps{grid-template-columns:1fr}
-  .card.big{grid-column:auto;grid-row:auto}.card.big .thumb{aspect-ratio:16/9;height:auto}
+  #aftermovies .grid,.quotes,.steps{grid-template-columns:1fr}
+  #promotion,#aftermovies{padding-top:74px}
+  .head{gap:12px;margin-bottom:24px}
+  .head p{flex-basis:100%}
   .head p{margin-left:0;text-align:left}
   .vf .info{display:none}
   .compare{aspect-ratio:4/3}
   footer{flex-direction:column;gap:6px;text-align:center}
+}
+.phone-credit,.reel-progress,.film-count{display:none}
+@media(max-width:640px){
+  :root{--gold:#efc17b}
+  nav,nav.solid{padding:10px 6vw}
+  nav .logo{font-size:12px;letter-spacing:3.5px}
+  .menu-btn{width:44px;height:44px;margin-right:-9px;font-size:0;display:grid;align-content:center;justify-items:center;gap:6px}
+  .menu-btn::before,.menu-btn::after{content:"";width:24px;height:1px;background:currentColor}
+  nav:has(.open){background:#0a0a0b}
+  nav:has(.open) .menu-btn::before{transform:translateY(3.5px) rotate(45deg)}
+  nav:has(.open) .menu-btn::after{transform:translateY(-3.5px) rotate(-45deg)}
+  .hero{height:100svh;min-height:550px;padding:0 6vw clamp(78px,12svh,120px);background:#090909;color:#fffaf0}
+  .hero-bg{top:9%;bottom:auto;height:55%;background:url("posters/mobile-hero.jpg") 48% 30%/cover;
+    filter:grayscale(.68) sepia(.42) contrast(1.09);transform:scale(1.05);animation-duration:16s}
+  .hero::before{background:linear-gradient(#090909 9%,#100e0a99 14%,#341d060d 25%,transparent 32%,#09090970 44%,#090909 63%)}
+  .hero .bar,.hero .scroll-hint,.vf i,.hero small,.hero p{display:none}
+  .hero-text{width:100%}
+  .phone-credit{display:flex;align-items:center;gap:10px;color:var(--gold);font:10px/1.5 "JetBrains Mono",monospace;
+    text-transform:uppercase;letter-spacing:.15em}
+  .phone-credit::before{content:"";height:1px;width:26px;background:currentColor}
+  .hero h1{font-size:min(17vw,9svh,82px);line-height:.99;letter-spacing:-.048em;margin:18px 0 0}
+  .hero h1 i{color:var(--gold);font-weight:400}
+  .cta{gap:7vw;align-items:center;margin-top:clamp(22px,4svh,40px)}
+  .cta .btn{min-height:48px;justify-content:center;font-size:11px;font-weight:500;letter-spacing:.1em;padding:0;border:0}
+  .cta .btn.fill{color:#15100a;background:var(--gold);padding:0 5vw;border-radius:100px}
+  .cta a{color:#fffaf0}
+  .cta a::after{content:"↓";font-size:16px;color:var(--gold)}
+  .vf{inset:auto 6vw 4svh;display:flex;align-items:center;gap:16px;font-size:10px;color:#cec8bd}
+  .vf .rec,.vf .tc{position:static}
+  .vf .rec::before{width:6px;height:6px;background:#ff5946;box-shadow:0 0 7px #ff594680}
+  .vf::after{content:"";height:8px;flex:1;background:repeating-linear-gradient(90deg,#ffffff42 0 1px,transparent 1px 7px)}
+  .vf .tc{order:1}
+  .marquee{padding:14px 0}
+  .stats{padding:48px 6vw 12px}
+  .stats span{font-size:10px;letter-spacing:1.3px}
+
+  /* Shared mobile film covers */
+  #promotion,#aftermovies{padding-top:88px}
+  #promotion .head,#aftermovies .head{border:0;padding:0;align-items:flex-end;gap:6px}
+  #promotion .head h2,#aftermovies .head h2{font-size:clamp(36px,11vw,52px);letter-spacing:-.035em}
+  #promotion .num,#aftermovies .num{color:var(--gold);font-size:10px;letter-spacing:.16em}
+  .grid .card{position:relative;border-radius:12px;overflow:hidden;isolation:isolate}
+  .grid .thumb .dur{top:var(--inset,16px);left:var(--inset,16px);right:auto;bottom:auto;border:1px solid #ffffff38;border-radius:20px;
+    padding:3px 10px;font-size:11px;background:#08080895;backdrop-filter:blur(8px)}
+  .grid .play{bottom:var(--inset,22px);left:auto;right:var(--inset,16px);background:var(--gold);border:0;width:42px;height:42px}
+  .grid .play::after{border-left-color:#17130c}
+  .grid .card .title{margin:0;font:400 var(--title-size)/1.15 "Playfair Display",serif;letter-spacing:-.03em;color:#fff}
+  .grid .meta{color:var(--gold);font:10px/1.4 "JetBrains Mono",monospace;letter-spacing:.16em}
+
+  /* One complete portrait cover, with a glimpse of the next reel. */
+  .reel-nav{gap:8px}
+  .reel-nav button{width:clamp(38px,11vw,46px);height:auto;aspect-ratio:1;color:#fff;border-color:#ffffff52}
+  .reels{--cover:min(78vw, max(240px, 36svh), 360px);margin-inline:-6vw;padding:0 calc(94vw - var(--cover)) 0 6vw;
+    scroll-padding-left:6vw;grid-auto-columns:var(--cover);gap:14px}
+  .reels .card{--title-size:min(6.8vw,calc(var(--cover) * .085))}
+  .reels .thumb::after{background:linear-gradient(transparent 49%,#03030340 65%,#030303ed)}
+  .reels .title,.reels .meta{position:absolute;left:6%;max-width:calc(94% - 64px)}
+  .reels .title{bottom:19px}
+  .reels .meta{bottom:60px}
+  .reel-progress{display:flex;gap:5px;margin-top:22px}
+  .reel-progress span{height:2px;flex:1;background:#ffffff29;transition:background .3s}
+  .reel-progress .current{background:var(--gold)}
+
+  /* Stack landscape films so each frame gets the full available width. */
+  #aftermovies .head p{display:none}
+  .film-count{display:block;margin:0 0 4px auto;letter-spacing:.12em;font-size:10px;text-transform:uppercase;color:var(--gold)}
+  #aftermovies .grid{gap:clamp(16px,5vw,24px);--inset:clamp(12px,4vw,22px);--title-size:clamp(19px,5.65vw,30px)}
+  #aftermovies .card{width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+    padding:var(--inset);padding-right:calc(var(--inset) + 54px)}
+  #aftermovies .thumb{position:absolute;inset:0;z-index:-1}
+  #aftermovies .thumb::after{background:linear-gradient(transparent 30%,#08070659 55%,#080706f5)}
+  #aftermovies .meta{order:-1;font-size:clamp(9px,2.5vw,11px)}
+  #aftermovies .title{text-wrap:balance}
+  #aftermovies .card.previewing :is(.title,.meta){opacity:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar{height:7vh}.reveal{opacity:1;transform:none}}
 </style>
@@ -201,7 +291,6 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
   <ul>
     <li><a href="#promotion">Promotion</a></li>
     <li><a href="#aftermovies">After Movies</a></li>
-    <li><a href="#motion">Motion Graphics</a></li>
     <li><a href="#grade">Colour</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -211,8 +300,6 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="hero-bg"></div>
-  <!-- OPTIONAL SHOWREEL: put showreel.mp4 in the folder and remove the two comment marks on the next line -->
-  <!-- <video src="showreel.mp4" autoplay muted loop playsinline></video> -->
   <div class="bar t"></div><div class="bar b"></div>
   <div class="vf mono">
     <i></i><i></i><i></i><i></i>
@@ -222,10 +309,11 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
   </div>
   <div class="hero-text">
     <small>Maheshh K · Full-Time Video Editor</small>
+    <span class="phone-credit">Video editor &amp; cinematographer</span>
     <h1 class="serif">Stories told<br>in <i>frames.</i></h1>
-    <p>I edit promotional films, event after-movies and motion graphics that make people stop scrolling — cut, graded and animated in Adobe Creative Cloud.</p>
+    <p>I cut promotional reels and event films, from fashion shoots and café openings to nights at the racetrack.</p>
     <div class="cta">
-      <button class="btn fill" onclick="openShowreel()">▶ Watch Showreel</button>
+      <button class="btn fill" id="featured">▶ Watch KartX</button>
       <a href="#promotion" class="btn">View Work</a>
     </div>
   </div>
@@ -243,18 +331,25 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
 
 <!-- ================= WORK ================= -->
 <section id="promotion">
-  <div class="head reveal"><div><div class="num mono">01 / 03</div><h2 class="serif">Promotion</h2></div><p>Brand films, product ads & commercials built to sell.</p></div>
-  <div class="grid" data-section="promotion"></div>
+  <div class="head reveal">
+    <div><div class="num mono">01 / 02</div><h2 class="serif">Promotion</h2></div>
+    <p>Vertical reels for fashion, food and tech brands.</p>
+    <div class="reel-nav">
+      <button aria-label="Previous promotion" disabled>←</button>
+      <button aria-label="Next promotion">→</button>
+    </div>
+  </div>
+  <div class="grid reels" data-section="promotion"></div>
+  <div class="reel-progress" aria-hidden="true"></div>
 </section>
 
 <section id="aftermovies">
-  <div class="head reveal"><div><div class="num mono">02 / 03</div><h2 class="serif">After Movies</h2></div><p>Festivals, weddings, concerts & events — relived in minutes.</p></div>
+  <div class="head reveal">
+    <div><div class="num mono">02 / 02</div><h2 class="serif">After Movies</h2></div>
+    <p>Race nights, campus festivals and opening days.</p>
+    <span class="film-count mono"></span>
+  </div>
   <div class="grid" data-section="aftermovies"></div>
-</section>
-
-<section id="motion">
-  <div class="head reveal"><div><div class="num mono">03 / 03</div><h2 class="serif">Motion Graphics</h2></div><p>Logo reveals, titles, kinetic type & explainers.</p></div>
-  <div class="grid" data-section="motion"></div>
 </section>
 
 <!-- ================= COLOUR GRADE ================= -->
@@ -323,101 +418,127 @@ footer{display:flex;justify-content:space-between;padding:26px 6vw;font-size:12p
 <!-- WhatsApp: country code + number, no + -->
 <a class="hire" id="hire" href="https://wa.me/919370863774?text=Hi%20Maheshh%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Available — Hire me</a>
 
-<div class="modal" id="modal">
-  <button class="x" onclick="closeVideo()" aria-label="Close">×</button>
+<dialog class="modal" id="modal">
+  <button class="x" aria-label="Close video">×</button>
   <div id="slot"></div>
-</div>
+</dialog>
 
 <script>
-/* ==========================================================
-   1) YOUR VIDEOS
-   Put your exported .mp4 files in the "videos" folder, then write
-   the file name here, e.g.  file: "videos/cafe-promo.mp4"
-   - The thumbnail is taken from the video itself (frame at 1 sec)
-     and it plays a silent preview when someone hovers over it.
-   - Length is detected automatically.
-   - Optional: thumb: "videos/cafe-promo.jpg" for your own thumbnail.
-   - Later, if you upload to YouTube, use  youtube: "ID"  instead of file.
-   The FIRST video in each list shows big (featured).
-   ========================================================== */
-const SHOWREEL = { file: "videos/showreel.mp4" };   // your showreel
-
+// Matching basenames in films/ (full video), previews/ (silent loop) and posters/ (still).
 const videos = {
   promotion: [
-    { title: "Brand Film — Café Name",  meta: "Commercial · 2026", file: "videos/promo-1.mp4" },
-    { title: "Product Launch Ad",       meta: "Promo · 2026",      file: "videos/promo-2.mp4" },
-    { title: "Fashion Lookbook",        meta: "Brand · 2025",      file: "videos/promo-3.mp4" },
-    { title: "Real Estate Walkthrough", meta: "Promo · 2025",      file: "videos/promo-4.mp4" },
-    { title: "Restaurant Reel",         meta: "Social · 2025",     file: "videos/promo-5.mp4" },
+    { id:"tvs", title:"KartX × TVS", meta:"Motorsport", dur:"0:34" },
+    { id:"style-union", title:"Style Union", meta:"Final cut", dur:"1:24" },
+    { id:"vivo", title:"vivo", meta:"Mobile tech", dur:"0:59" },
+    { id:"caffeine", title:"Caffeine Addict", meta:"Café", dur:"0:21" },
+    { id:"style-union-draft", title:"Style Union", meta:"Final draft", dur:"1:42" }
   ],
   aftermovies: [
-    { title: "Music Festival 2026",     meta: "After Movie",       file: "videos/after-1.mp4" },
-    { title: "Wedding Highlights",      meta: "After Movie",       file: "videos/after-2.mp4" },
-    { title: "College Fest",            meta: "After Movie",       file: "videos/after-3.mp4" },
-    { title: "Corporate Summit",        meta: "After Movie",       file: "videos/after-4.mp4" },
-    { title: "Marathon 2025",           meta: "After Movie",       file: "videos/after-5.mp4" },
-  ],
-  motion: [
-    { title: "Logo Reveal Pack",        meta: "Motion Graphics",   file: "videos/motion-1.mp4" },
-    { title: "Kinetic Typography",      meta: "Motion Graphics",   file: "videos/motion-2.mp4" },
-    { title: "Explainer Animation",     meta: "Motion Graphics",   file: "videos/motion-3.mp4" },
-    { title: "Title Sequence",          meta: "Motion Graphics",   file: "videos/motion-4.mp4" },
-    { title: "Social Media Templates",  meta: "Motion Graphics",   file: "videos/motion-5.mp4" },
-  ],
+    { id:"kartx", title:"KartX", meta:"Motorsport", dur:"0:41" },
+    { id:"umang", title:"Umang 2026", meta:"Campus festival", dur:"2:14" },
+    { id:"niverve", title:"Niverve Sports Fest 2024", meta:"Sports", dur:"1:45" },
+    { id:"cafe-mushroom", title:"Café Mushroom 2.0", meta:"Opening day", dur:"1:02" },
+    { id:"vibgyor", title:"VIBGYOR MUN 16", meta:"Model United Nations", dur:"2:31" },
+    { id:"rim-bts", title:"RIM", meta:"Behind the scenes", dur:"0:23" },
+    { id:"pune-metro", title:"Pune Metro", meta:"City events", dur:"2:34" },
+    { id:"ieee", title:"IEEE 2026", meta:"Conference", dur:"1:48" },
+    { id:"ventura", title:"Ventura", meta:"Campus event", dur:"2:48" }
+  ]
 };
 
-/* 2) Words that scroll under the hero */
-const services = ["Cinematography","Video Editing","Colour Grading","Motion Graphics","After Movies","Brand Films","Drone","Reels"];
-
-/* ---------------- build page ---------------- */
-let n = 0;
-document.querySelectorAll(".grid").forEach(grid => {
-  videos[grid.dataset.section].forEach((v, i) => {
-    n++;
-    const c = document.createElement("div");
-    c.className = "card reveal" + (i === 0 ? " big" : "");
-    c.style.transitionDelay = (i % 3) * 0.1 + "s";
-    const fallback = `https://picsum.photos/seed/frame${n}/1000/560`;
-    let media;
-    if (v.thumb) media = `<img src="${v.thumb}" alt="${v.title}" loading="lazy">`;
-    else if (v.youtube) media = `<img src="https://img.youtube.com/vi/${v.youtube}/maxresdefault.jpg" alt="${v.title}" loading="lazy">`;
-    else if (v.file) media = `<video src="${v.file}#t=1" muted loop playsinline preload="metadata"></video>`;
-    else media = `<img src="${fallback}" alt="${v.title}" loading="lazy">`;
-    c.innerHTML = `<div class="thumb">${media}<div class="play"></div><span class="dur mono" ${v.dur ? "" : "hidden"}>${v.dur || ""}</span></div>
-                   <h3>${v.title}</h3><div class="meta">${v.meta}</div>`;
-    const vid = c.querySelector(".thumb video");
-    if (vid) {
-      const dur = c.querySelector(".dur");
-      vid.addEventListener("loadedmetadata", () => {
-        if (!v.dur && isFinite(vid.duration)) { const s = Math.round(vid.duration); dur.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; dur.hidden = false; }
-      });
-      // file not added yet -> show a placeholder picture instead
-      vid.addEventListener("error", () => { vid.outerHTML = `<img src="${fallback}" alt="${v.title}">`; v.missing = true; });
-      c.addEventListener("mouseenter", () => { if (!v.missing) { c.classList.add("previewing"); vid.play().catch(()=>{}); } });
-      c.addEventListener("mouseleave", () => { c.classList.remove("previewing"); if (!v.missing) { vid.pause(); vid.currentTime = 1; } });
-    }
-    c.onclick = () => openVideo(v);
-    grid.appendChild(c);
-  });
-});
-
+const services = ["Cinematography","Video Editing","Colour Grading","After Movies","Brand Films","Drone","Reels"];
 const mqHTML = services.map(s => `<span>${s}</span><span class="dot">✦</span>`).join("");
 document.getElementById("mq").innerHTML = mqHTML + mqHTML;
 
-/* ---------------- video popup ---------------- */
-const modal = document.getElementById("modal"), slot = document.getElementById("slot");
-function openVideo(v){
-  if (v.youtube) slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.youtube}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-  else if (v.file && !v.missing) slot.innerHTML = `<video src="${v.file}" controls autoplay playsinline></video>`;
-  else { alert("This video isn't added yet. Put the .mp4 in the videos folder with the name used in the videos list."); return; }
-  const el = slot.querySelector("video");
-  if (el) el.onerror = () => { closeVideo(); v.missing = true; alert("Video file not found: " + v.file); };
-  modal.classList.add("open"); document.body.style.overflow = "hidden";
+const modal = document.getElementById("modal");
+const slot = document.getElementById("slot");
+const canPreview = matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)");
+let stopPreview = () => {};
+
+function preview(card, film) {
+  stopPreview();
+  if (!canPreview.matches || modal.open) return;
+  const clip = document.createElement("video");
+  clip.muted = true;
+  clip.loop = true;
+  clip.playsInline = true;
+  clip.setAttribute("aria-hidden", "true");
+  const timer = setTimeout(() => {
+    clip.src = `previews/${film.id}.mp4`;
+    clip.onplaying = () => {
+      card.querySelector(".thumb").append(clip);
+      card.classList.add("previewing");
+    };
+    clip.play().catch(() => {});
+  }, 350);
+  stopPreview = () => {
+    clearTimeout(timer);
+    clip.onplaying = null;
+    clip.remove();
+    clip.removeAttribute("src");
+    clip.load();
+    card.classList.remove("previewing");
+    stopPreview = () => {};
+  };
 }
-function openShowreel(){ openVideo(SHOWREEL); }
-function closeVideo(){ slot.innerHTML = ""; modal.classList.remove("open"); document.body.style.overflow = ""; }
-modal.onclick = e => { if (e.target === modal) closeVideo(); };
-addEventListener("keydown", e => e.key === "Escape" && closeVideo());
+
+document.querySelectorAll(".grid").forEach(grid => {
+  for (const film of videos[grid.dataset.section]) {
+    const card = document.createElement("button");
+    card.className = "card";
+    card.innerHTML = `
+      <span class="thumb">
+        <img src="posters/${film.id}.jpg" alt="" loading="lazy">
+        <span class="play"></span><span class="dur mono">${film.dur}</span>
+      </span>
+      <span class="title">${film.title}</span>
+      <span class="meta">${film.meta}</span>`;
+    card.onmouseenter = () => preview(card, film);
+    card.onmouseleave = () => stopPreview();
+    card.onclick = () => openVideo(film);
+    grid.append(card);
+  }
+});
+
+document.querySelector(".film-count").textContent = String(videos.aftermovies.length).padStart(2,"0") + " films";
+const reels = document.querySelector(".reels");
+const [prev, next] = document.querySelectorAll(".reel-nav button");
+const progress = document.querySelector(".reel-progress");
+const markers = Array.from(reels.children, () => progress.appendChild(document.createElement("span")));
+function reelStep() {
+  return reels.children[1].offsetLeft - reels.children[0].offsetLeft;
+}
+function updateArrows() {
+  prev.disabled = reels.scrollLeft < 1;
+  next.disabled = reels.scrollLeft + reels.clientWidth >= reels.scrollWidth - 1;
+  const active = Math.round(reels.scrollLeft / reelStep());
+  markers.forEach((mark, i) => mark.classList.toggle("current", i === active));
+}
+function stepReels(direction) {
+  reels.scrollBy({left: direction * reelStep(), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth"});
+}
+prev.onclick = () => stepReels(-1);
+next.onclick = () => stepReels(1);
+reels.addEventListener("scroll", updateArrows);
+new ResizeObserver(updateArrows).observe(reels);
+
+function openVideo(film) {
+  stopPreview();
+  const player = document.createElement("video");
+  player.controls = player.autoplay = player.playsInline = true;
+  player.poster = `posters/${film.id}.jpg`;
+  player.src = `films/${film.id}.mp4`;
+  player.onerror = () => {
+    slot.innerHTML = "<p>This video couldn’t load. Please try again.</p>";
+  };
+  slot.replaceChildren(player);
+  modal.setAttribute("aria-label", film.title + " — " + film.meta);
+  modal.showModal();
+}
+document.getElementById("featured").onclick = () => openVideo(videos.aftermovies.find(f => f.id === "kartx"));
+modal.querySelector(".x").onclick = () => modal.close();
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+modal.onclose = () => slot.replaceChildren();
 
 /* ---------------- running timecode ---------------- */
 const t0 = performance.now(), tc = document.getElementById("tc"), p = x => String(x).padStart(2, "0");
@@ -442,7 +563,9 @@ cmp.addEventListener("pointerup", () => drag = false);
 const nav = document.getElementById("nav"), hire = document.getElementById("hire"), links = [...document.querySelectorAll("nav ul a")];
 addEventListener("scroll", () => {
   nav.classList.toggle("solid", scrollY > 80);
-  hire.classList.toggle("show", scrollY > innerHeight * .8);
+  const overGallery = reels.getBoundingClientRect().top < innerHeight &&
+    document.getElementById("aftermovies").getBoundingClientRect().bottom > innerHeight - 90;
+  hire.classList.toggle("show", scrollY > innerHeight * .8 && !overGallery);
   let cur = "";
   document.querySelectorAll("section[id]").forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.id; });
   links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
