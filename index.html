@@ -443,21 +443,10 @@
       transition: opacity .3s
     }
 
-    .thumb .dur,
     .play {
       position: absolute;
       z-index: 1;
-      transition: opacity .3s
-    }
-
-    .thumb .dur {
-      bottom: 15px;
-      right: 14px;
-      font-size: 12px;
-      text-shadow: 0 1px 4px #000
-    }
-
-    .play {
+      transition: opacity .3s;
       bottom: 10px;
       left: 12px;
       display: grid;
@@ -476,7 +465,7 @@
       margin-right: -8px
     }
 
-    .card.previewing :is(.play, .dur),
+    .card.previewing .play,
     .card.previewing .thumb::after {
       opacity: 0
     }
@@ -1298,17 +1287,6 @@
         background: linear-gradient(transparent 30%, #04030242 53%, #040302f5)
       }
 
-      .thumb .dur {
-        inset: var(--pad) auto auto var(--pad);
-        border-radius: 24px;
-        background: #060606ab;
-        border: 1px solid #ffffff38;
-        font-size: 11px;
-        letter-spacing: .04em;
-        padding: 3px 10px;
-        backdrop-filter: blur(8px)
-      }
-
       .play {
         left: auto;
         right: var(--pad);
@@ -1962,19 +1940,6 @@
         isolation: isolate
       }
 
-      .grid .thumb .dur {
-        top: var(--inset, 16px);
-        left: var(--inset, 16px);
-        right: auto;
-        bottom: auto;
-        border: 1px solid #ffffff38;
-        border-radius: 20px;
-        padding: 3px 10px;
-        font-size: 11px;
-        background: #08080895;
-        backdrop-filter: blur(8px)
-      }
-
       .grid .play {
         bottom: var(--inset, 22px);
         left: auto;
@@ -2607,23 +2572,23 @@
     // Matching basenames in films/ (full video), previews/ (silent loop) and posters/ (still).
     const videos = {
       promotion: [
-        {id: "tvs", title: "KartX × TVS", meta: "Motorsport", dur: "0:34"},
-        {id: "style-union", title: "Style Union", meta: "Final cut", dur: "1:24"},
-        {id: "vivo", title: "vivo", meta: "Mobile tech", dur: "0:59"},
-        {id: "caffeine", title: "Caffeine Addict", meta: "Café", dur: "0:21"},
-        {id: "style-union-draft", title: "Style Union", meta: "Final draft", dur: "1:42"}
+        {id: "tvs", title: "KartX × TVS", meta: "Motorsport"},
+        {id: "style-union", title: "Style Union", meta: "Final cut"},
+        {id: "vivo", title: "vivo", meta: "Mobile tech"},
+        {id: "caffeine", title: "Caffeine Addict", meta: "Café"},
+        {id: "style-union-draft", title: "Style Union", meta: "Final draft"}
       ],
       aftermovies: [
-        {id: "honda", title: "Honda After Movie", meta: "BigWing · Stay Ride", dur: "2:23"},
-        {id: "kartx", title: "KartX", meta: "Motorsport", dur: "0:41"},
-        {id: "umang", title: "Umang 2026", meta: "Campus festival", dur: "2:14"},
-        {id: "niverve", title: "Niverve Sports Fest 2024", meta: "Sports", dur: "1:45"},
-        {id: "cafe-mushroom", title: "Café Mushroom 2.0", meta: "Opening day", dur: "1:02"},
-        {id: "vibgyor", title: "VIBGYOR MUN 16", meta: "Model United Nations", dur: "2:31"},
-        {id: "rim-bts", title: "RIM", meta: "Behind the scenes", dur: "0:23"},
-        {id: "pune-metro", title: "Pune Metro", meta: "City events", dur: "2:34"},
-        {id: "ieee", title: "IEEE 2026", meta: "Conference", dur: "1:48"},
-        {id: "ventura", title: "Ventura", meta: "Campus event", dur: "2:48"}
+        {id: "honda", title: "Honda After Movie", meta: "BigWing · Stay Ride"},
+        {id: "kartx", title: "KartX", meta: "Motorsport"},
+        {id: "umang", title: "Umang 2026", meta: "Campus festival"},
+        {id: "niverve", title: "Niverve Sports Fest 2024", meta: "Sports"},
+        {id: "cafe-mushroom", title: "Café Mushroom 2.0", meta: "Opening day"},
+        {id: "vibgyor", title: "VIBGYOR MUN 16", meta: "Model United Nations"},
+        {id: "rim-bts", title: "RIM", meta: "Behind the scenes"},
+        {id: "pune-metro", title: "Pune Metro", meta: "City events"},
+        {id: "ieee", title: "IEEE 2026", meta: "Conference"},
+        {id: "ventura", title: "Ventura", meta: "Campus event"}
       ]
     };
 
@@ -2670,7 +2635,7 @@
         card.innerHTML = `
       <span class="thumb">
         <img src="posters/${film.id}.jpg" alt="" loading="lazy">
-        <span class="play"></span><span class="dur mono">${film.dur}</span>
+        <span class="play"></span>
       </span>
       <span class="title">${film.title}</span>
       <span class="meta">${film.meta}</span>`;
