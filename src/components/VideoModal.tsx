@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Film } from "@/data/portfolio";
+import type { Film } from "@/types/cms";
 
 interface VideoModalProps {
   film: Film | null;
@@ -25,6 +25,9 @@ export default function VideoModal({ film, onClose }: VideoModalProps) {
       dialog.close();
     }
   }, [film]);
+
+  const videoSrc = film ? film.videoUrl || `/films/${film.id}.mp4` : "";
+  const posterSrc = film ? film.posterUrl || `/posters/${film.id}.jpg` : "";
 
   return (
     <dialog
@@ -58,8 +61,8 @@ export default function VideoModal({ film, onClose }: VideoModalProps) {
               autoPlay
               playsInline
               preload="auto"
-              poster={`/posters/${film.id}.jpg`}
-              src={`/films/${film.id}.mp4`}
+              poster={posterSrc}
+              src={videoSrc}
               onError={() => setHasError(true)}
             />
           )
@@ -68,4 +71,3 @@ export default function VideoModal({ film, onClose }: VideoModalProps) {
     </dialog>
   );
 }
-

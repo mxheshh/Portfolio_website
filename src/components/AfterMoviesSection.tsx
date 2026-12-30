@@ -1,32 +1,38 @@
 "use client";
 
-import { AFTERMOVIE_FILMS, type Film } from "@/data/portfolio";
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { Film, FilmsSectionContent } from "@/types/cms";
 import FilmCard from "./FilmCard";
 import Reveal from "./Reveal";
 
 interface AfterMoviesSectionProps {
+  content?: FilmsSectionContent;
   isModalOpen: boolean;
   onOpenVideo: (film: Film) => void;
 }
 
 export default function AfterMoviesSection({
+  content = DEFAULT_SITE_CONTENT.aftermovies,
   isModalOpen,
   onOpenVideo,
 }: AfterMoviesSectionProps) {
-  const filmCount = `${String(AFTERMOVIE_FILMS.length).padStart(2, "0")} films`;
+  const sortedFilms = [...content.films].sort(
+    (a, b) => (a.gridRow ?? 2) - (b.gridRow ?? 2)
+  );
+  const filmCount = `${String(sortedFilms.length).padStart(2, "0")} films`;
 
   return (
     <section id="aftermovies">
       <Reveal className="head">
         <div>
-          <div className="num mono">02 / 02</div>
-          <h2 className="serif">After Movies</h2>
+          <div className="num mono">{content.eyebrow}</div>
+          <h2 className="serif">{content.heading}</h2>
         </div>
-        <p>Race nights, campus festivals and opening days.</p>
+        <p>{content.description}</p>
         <span className="film-count mono">{filmCount}</span>
       </Reveal>
       <div className="grid" data-section="aftermovies">
-        {AFTERMOVIE_FILMS.map((film) => (
+        {sortedFilms.map((film) => (
           <FilmCard
             key={film.id}
             film={film}
@@ -39,4 +45,3 @@ export default function AfterMoviesSection({
     </section>
   );
 }
-

@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/migrate.mjs",
+    "cloudinary:sync-promotions": "node scripts/upload-promotions-cloudinary.mjs"
   },
   "repository": {
     "type": "git",
@@ -21,6 +23,7 @@
   },
   "homepage": "https://github.com/mxheshh/Portfolio_website#readme",
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "@vercel/analytics": "^2.0.1",
     "next": "^16.5.3",
     "react": "^19.3.1",

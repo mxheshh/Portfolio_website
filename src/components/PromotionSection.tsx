@@ -1,22 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PROMOTION_FILMS, type Film } from "@/data/portfolio";
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { Film, FilmsSectionContent } from "@/types/cms";
 import FilmCard from "./FilmCard";
 import Reveal from "./Reveal";
 
 interface PromotionSectionProps {
+  content?: FilmsSectionContent;
   isModalOpen: boolean;
   onOpenVideo: (film: Film) => void;
 }
 
 export default function PromotionSection({
+  content = DEFAULT_SITE_CONTENT.promotion,
   isModalOpen,
   onOpenVideo,
 }: PromotionSectionProps) {
   const reelsRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  const [canNext, setCanNext] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const getReelStep = () => {
@@ -68,11 +71,13 @@ export default function PromotionSection({
     <section id="promotion">
       <Reveal className="head">
         <div>
-          <div className="num mono">01 / 02</div>
-          <h2 className="serif">Promotion</h2>
+          <div className="num mono">{content.eyebrow}</div>
+          <h2 className="serif">{content.heading}</h2>
         </div>
-        <p>Vertical reels for fashion, food and tech brands.</p>
-        <div className="reel-nav">
+        <p>{content.description}</p>
+        <div
+          className={`reel-nav${canPrev || canNext ? " has-overflow" : ""}`}
+        >
           <button
             type="button"
             aria-label="Previous promotion"
@@ -96,7 +101,7 @@ export default function PromotionSection({
         className="grid reels"
         data-section="promotion"
       >
-        {PROMOTION_FILMS.map((film) => (
+        {content.films.map((film) => (
           <FilmCard
             key={film.id}
             film={film}
@@ -107,7 +112,7 @@ export default function PromotionSection({
         ))}
       </div>
       <div className="reel-progress" aria-hidden="true">
-        {PROMOTION_FILMS.map((film, i) => (
+        {content.films.map((film, i) => (
           <span
             key={film.id}
             className={i === activeIndex ? "current" : undefined}
@@ -117,4 +122,3 @@ export default function PromotionSection({
     </section>
   );
 }
-

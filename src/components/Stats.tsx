@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { STATS } from "@/data/portfolio";
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { StatsContent } from "@/types/cms";
 
 function StatItem({
   count,
@@ -64,13 +65,18 @@ function StatItem({
   );
 }
 
-export default function Stats() {
+interface StatsProps {
+  content?: StatsContent;
+}
+
+export default function Stats({
+  content = DEFAULT_SITE_CONTENT.stats,
+}: StatsProps) {
   return (
     <div className="stats">
-      {STATS.map((stat) => (
-        <StatItem key={stat.label} {...stat} />
+      {content.items.map((stat, idx) => (
+        <StatItem key={`${stat.label}-${idx}`} {...stat} />
       ))}
     </div>
   );
 }
-

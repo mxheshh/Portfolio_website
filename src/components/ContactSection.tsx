@@ -1,37 +1,44 @@
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { ContactContent } from "@/types/cms";
 import Reveal from "./Reveal";
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  content?: ContactContent;
+}
+
+export default function ContactSection({
+  content = DEFAULT_SITE_CONTENT.contact,
+}: ContactSectionProps) {
   return (
     <section id="contact" className="contact">
       <Reveal>
-        <small>Available for projects</small>
+        <small>{content.eyebrow}</small>
         <h2 className="serif">
-          Let&apos;s make
+          {content.headingLine1}
           <br />
-          something <i>cinematic.</i>
+          {content.headingLine2Prefix} <i>{content.headingHighlight}</i>
         </h2>
-        <a className="mail" href="mailto:mxheshhk@gmail.com">
-          mxheshhk@gmail.com
+        <a className="mail" href={`mailto:${content.email}`}>
+          {content.email}
         </a>
         <div className="social">
           <a
-            href="https://www.instagram.com/mxheshh_k11/"
+            href={content.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Instagram · @mxheshh_k11
+            {content.instagramLabel}
           </a>
           <a
-            href="https://wa.me/919370863774"
+            href={content.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp · +91 93708 63774
+            {content.whatsappLabel}
           </a>
-          <a href="mailto:mxheshhk@gmail.com">Email</a>
+          <a href={`mailto:${content.email}`}>Email</a>
         </div>
       </Reveal>
     </section>
   );
 }
-

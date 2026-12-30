@@ -386,8 +386,22 @@
     }
 
     .reels {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: clamp(14px, 1.4vw, 24px)
+      --reel-gap: clamp(14px, 1.4vw, 24px);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 4 * var(--reel-gap)) / 5);
+      gap: var(--reel-gap);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none
+    }
+
+    .reels::-webkit-scrollbar {
+      display: none
+    }
+
+    .reels .card {
+      scroll-snap-align: start
     }
 
     .card {
@@ -482,7 +496,34 @@
     }
 
     .reel-nav {
-      display: none
+      display: none;
+      gap: 10px
+    }
+
+    .reel-nav.has-overflow {
+      display: flex;
+      align-items: center
+    }
+
+    .reel-nav button {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #ffffff38;
+      border-radius: 50%;
+      background: none;
+      color: var(--accent);
+      font-size: 20px;
+      cursor: pointer;
+      transition: border-color .2s, opacity .2s
+    }
+
+    .reel-nav button:hover:not(:disabled) {
+      border-color: var(--accent)
+    }
+
+    .reel-nav button:disabled {
+      opacity: .35;
+      cursor: default
     }
 
     @media(max-width:1040px) {
@@ -1324,7 +1365,8 @@
       }
 
       .reels {
-        gap: clamp(12px, 1.25vw, 24px)
+        --reel-gap: clamp(12px, 1.25vw, 24px);
+        gap: var(--reel-gap)
       }
 
       .reels .card {

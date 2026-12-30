@@ -1,24 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { NavbarContent } from "@/types/cms";
 
-const NAV_LINKS = [
-  { href: "#promotion", id: "promotion", label: "Promotion" },
-  { href: "#aftermovies", id: "aftermovies", label: "After Movies" },
-  { href: "#grade", id: "grade", label: "Colour" },
-  { href: "#about", id: "about", label: "About" },
-  { href: "#contact", id: "contact", label: "Contact" },
-];
+interface NavbarProps {
+  content?: NavbarContent;
+}
 
-const WHATSAPP_HREF =
-  "https://wa.me/919370863774?text=Hi%20Maheshh%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project.";
-
-export default function Navbar() {
+export default function Navbar({
+  content = DEFAULT_SITE_CONTENT.navbar,
+}: NavbarProps) {
   const [solid, setSolid] = useState(false);
   const [activeId, setActiveId] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+
+  const links =
+    content.links && content.links.length > 0
+      ? content.links
+      : DEFAULT_SITE_CONTENT.navbar.links;
 
   useEffect(() => {
     const onScroll = () => {
@@ -30,9 +32,11 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
+    const sections = links
+      .map((l) => l.href.replace(/^#/, ""))
+      .filter(Boolean)
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
     const io = new IntersectionObserver(
@@ -48,7 +52,7 @@ export default function Navbar() {
 
     sections.forEach((sec) => io.observe(sec));
     return () => io.disconnect();
-  }, []);
+  }, [links]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 640px)");
@@ -77,18 +81,20 @@ export default function Navbar() {
     <a
       className="hire"
       id="hire"
-      href={WHATSAPP_HREF}
+      href={content.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
     >
-      Available — Hire me
+      {content.hireLabel}
     </a>
   );
 
   return (
     <nav id="nav" className={solid ? "solid" : undefined}>
       <a href="#" className="logo">
-        Maheshh<b>.</b>K
+        {content.brandPrefix}
+        <b>.</b>
+        {content.brandSuffix}
       </a>
       <button
         ref={menuBtnRef}
@@ -109,16 +115,19 @@ export default function Navbar() {
           }
         }}
       >
-        {NAV_LINKS.map((link) => (
-          <li key={link.id}>
-            <a
-              href={link.href}
-              className={activeId === link.id ? "active" : undefined}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
+        {links.map((link, idx) => {
+          const targetId = link.href.replace(/^#/, "");
+          return (
+            <li key={`${link.href}-${idx}`}>
+              <a
+                href={link.href}
+                className={targetId && activeId === targetId ? "active" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
         <li className="mobile-only" id="menu-hire">
           {isMobile ? hireLink : null}
         </li>
@@ -127,4 +136,3 @@ export default function Navbar() {
     </nav>
   );
 }
-

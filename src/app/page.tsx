@@ -5,21 +5,26 @@ import Marquee from "@/components/Marquee";
 import PortfolioInteractive from "@/components/PortfolioInteractive";
 import ProcessSection from "@/components/ProcessSection";
 import Stats from "@/components/Stats";
+import { getSiteContent } from "@/lib/cms";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const { content } = await getSiteContent();
+
   return (
     <PortfolioInteractive
-      marquee={<Marquee />}
-      stats={<Stats />}
+      content={content}
+      marquee={<Marquee content={content.marquee} />}
+      stats={<Stats content={content.stats} />}
       afterContent={
         <>
-          <AboutSection />
-          <ProcessSection />
-          <ContactSection />
-          <Footer />
+          <AboutSection content={content.about} />
+          <ProcessSection content={content.process} />
+          <ContactSection content={content.contact} />
+          <Footer content={content.footer} />
         </>
       }
     />
   );
 }
-

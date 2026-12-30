@@ -2,15 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { FEATURED_FILM, type Film } from "@/data/portfolio";
+import { DEFAULT_SITE_CONTENT, FEATURED_FILM } from "@/data/portfolio";
+import type { Film, HeroContent } from "@/types/cms";
 
 interface HeroProps {
+  content?: HeroContent;
+  featuredFilm?: Film;
   onOpenVideo: (film: Film) => void;
 }
 
 const pad = (x: number) => String(x).padStart(2, "0");
 
-export default function Hero({ onOpenVideo }: HeroProps) {
+export default function Hero({
+  content = DEFAULT_SITE_CONTENT.hero,
+  featuredFilm = FEATURED_FILM,
+  onOpenVideo,
+}: HeroProps) {
   const headerRef = useRef<HTMLElement>(null);
   const tcRef = useRef<HTMLSpanElement>(null);
   const [inView, setInView] = useState(true);
@@ -59,37 +66,33 @@ export default function Hero({ onOpenVideo }: HeroProps) {
         />
       </div>
       <div className="vf mono">
-        <span className="rec">REC</span>
+        <span className="rec">{content.recLabel}</span>
         <span className="tc" id="tc" ref={tcRef}>
           00:00:00:00
         </span>
-        <span className="info">4K · 24FPS · ISO 800 · f/1.8</span>
+        <span className="info">{content.cameraInfo}</span>
       </div>
       <div className="hero-text">
-        <span className="phone-credit">Video editor &amp; cinematographer</span>
+        <span className="phone-credit">{content.credit}</span>
         <h1 className="serif">
-          Stories told
+          {content.titlePrefix}
           <br />
-          in <i>frames.</i>
+          {content.titleLine2} <i>{content.titleHighlight}</i>
         </h1>
-        <p>
-          I cut promotional reels and event films, from fashion shoots and café
-          openings to nights at the racetrack.
-        </p>
+        <p>{content.description}</p>
         <div className="cta">
           <button
             className="btn fill"
             id="featured"
-            onClick={() => onOpenVideo(FEATURED_FILM)}
+            onClick={() => onOpenVideo(featuredFilm)}
           >
-            ▶ Watch KartX
+            {content.primaryCtaLabel}
           </button>
           <a href="#promotion" className="btn">
-            View Work
+            {content.secondaryCtaLabel}
           </a>
         </div>
       </div>
     </header>
   );
 }
-

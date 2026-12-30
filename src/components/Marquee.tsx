@@ -1,8 +1,15 @@
 import { Fragment } from "react";
-import { SERVICES } from "@/data/portfolio";
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { MarqueeContent } from "@/types/cms";
 
-export default function Marquee() {
-  const items = [...SERVICES, ...SERVICES];
+interface MarqueeProps {
+  content?: MarqueeContent;
+}
+
+export default function Marquee({
+  content = DEFAULT_SITE_CONTENT.marquee,
+}: MarqueeProps) {
+  const items = [...content.services, ...content.services];
 
   return (
     <div className="marquee serif">
@@ -17,4 +24,3 @@ export default function Marquee() {
     </div>
   );
 }
-

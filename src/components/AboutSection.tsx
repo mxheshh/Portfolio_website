@@ -1,13 +1,20 @@
 import Image from "next/image";
-import { TOOLS } from "@/data/portfolio";
+import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
+import type { AboutContent } from "@/types/cms";
 import Reveal from "./Reveal";
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  content?: AboutContent;
+}
+
+export default function AboutSection({
+  content = DEFAULT_SITE_CONTENT.about,
+}: AboutSectionProps) {
   return (
     <section id="about" className="about">
       <Reveal className="photo">
         <Image
-          src="/my-photo.jpg"
+          src={content.photoUrl || "/my-photo.jpg"}
           alt="Portrait of Maheshh K"
           width={800}
           height={1000}
@@ -17,28 +24,18 @@ export default function AboutSection() {
         />
       </Reveal>
       <Reveal className="bio">
-        <small className="mono">ABOUT ME</small>
+        <small className="mono">{content.eyebrow}</small>
         <h2 className="serif">
-          Hi, I’m <i>Maheshh K.</i>
+          {content.headingPrefix} <i>{content.headingHighlight}</i>
         </h2>
-        <p>
-          I&apos;m a full-time video editor and cinematographer. I help brands,
-          event organisers and creators turn raw footage into films people watch
-          till the very end.
-        </p>
-        <p>
-          My whole workflow lives in Adobe Creative Cloud — editing in Premiere
-          Pro, motion graphics in After Effects, colour in Lumetri, sound in
-          Audition — so every project goes from timeline to final export with
-          one consistent look.
-        </p>
+        <p>{content.paragraph1}</p>
+        <p>{content.paragraph2}</p>
         <ul className="tools">
-          {TOOLS.map((tool) => (
-            <li key={tool}>{tool}</li>
+          {content.tools.map((tool, idx) => (
+            <li key={`${tool}-${idx}`}>{tool}</li>
           ))}
         </ul>
       </Reveal>
     </section>
   );
 }
-

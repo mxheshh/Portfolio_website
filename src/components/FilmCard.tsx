@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Film } from "@/data/portfolio";
+import type { Film } from "@/types/cms";
 
 interface FilmCardProps {
   film: Film;
@@ -20,6 +20,10 @@ export default function FilmCard({
   const [previewSrc, setPreviewSrc] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const posterSrc = film.posterUrl || `/posters/${film.id}.jpg`;
+  const hoverPreviewSrc =
+    film.previewUrl || film.videoUrl || `/previews/${film.id}.mp4`;
 
   const stopPreview = () => {
     if (timerRef.current) {
@@ -46,7 +50,7 @@ export default function FilmCard({
     if (!canPreview) return;
 
     timerRef.current = setTimeout(() => {
-      setPreviewSrc(`/previews/${film.id}.mp4`);
+      setPreviewSrc(hoverPreviewSrc);
     }, 350);
   };
 
@@ -63,7 +67,7 @@ export default function FilmCard({
     >
       <span className="thumb">
         <Image
-          src={`/posters/${film.id}.jpg`}
+          src={posterSrc}
           alt={film.title}
           fill
           loading="lazy"
@@ -88,4 +92,3 @@ export default function FilmCard({
     </button>
   );
 }
-
