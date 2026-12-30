@@ -76,9 +76,11 @@ export default function LivePreviewPane({
     <div className="cms-preview-panel">
       <div className="cms-preview-bar">
         <div className="cms-preview-bar-left">
-          <span className="cms-pill emerald">● LIVE</span>
-          <span>
-            {previewAll ? "FULL PAGE" : section.toUpperCase()} · {widthLabel}
+          <span className="cms-monitor-tag">
+            <span className="cms-rec-dot" /> Program
+          </span>
+          <span className="cms-monitor-meta">
+            {previewAll ? "Full page" : section} · {widthLabel}
           </span>
         </div>
 
@@ -136,8 +138,7 @@ export default function LivePreviewPane({
 
           <button
             type="button"
-            className={`cms-btn${hideText ? " active" : ""}`}
-            style={{ padding: "4px 10px", fontSize: "11px" }}
+            className={`cms-btn ghost xs${hideText ? " active" : ""}`}
             onClick={() => setHideText((prev) => !prev)}
           >
             {hideText ? "Show Text" : "Hide Text"}
@@ -145,8 +146,7 @@ export default function LivePreviewPane({
 
           <button
             type="button"
-            className={`cms-btn${previewAll ? " active" : ""}`}
-            style={{ padding: "4px 10px", fontSize: "11px" }}
+            className={`cms-btn ghost xs${previewAll ? " active" : ""}`}
             onClick={() => setPreviewAll((prev) => !prev)}
           >
             {previewAll ? "Focus Section" : "Full Page"}
@@ -165,6 +165,12 @@ export default function LivePreviewPane({
             title="Live CMS Preview"
             className="cms-preview-iframe"
           />
+          <span className="cms-safe-corners" aria-hidden="true" />
+          {!ready ? (
+            <div className="cms-preview-loading">
+              <span className="cms-spinner" /> Loading monitor…
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
