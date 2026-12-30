@@ -103,6 +103,8 @@ export interface ContactContent {
   instagramUrl: string;
   whatsappLabel: string;
   whatsappUrl: string;
+  activeImageId: string;
+  images: GradeImageItem[];
 }
 
 export interface FooterContent {

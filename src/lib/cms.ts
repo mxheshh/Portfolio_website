@@ -1,6 +1,7 @@
 import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
 import type {
   AboutContent,
+  ContactContent,
   Film,
   FilmsSectionContent,
   GradeContent,
@@ -31,6 +32,8 @@ export const GRADE_FALLBACK_CONTENT: GradeContent = DEFAULT_SITE_CONTENT.grade;
 export const ABOUT_FALLBACK_CONTENT: AboutContent = DEFAULT_SITE_CONTENT.about;
 export const PROCESS_FALLBACK_CONTENT: ProcessContent =
   DEFAULT_SITE_CONTENT.process;
+export const CONTACT_FALLBACK_CONTENT: ContactContent =
+  DEFAULT_SITE_CONTENT.contact;
 
 function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -426,6 +429,92 @@ export function mapProcessContentToRow(process: ProcessContent): ProcessRow {
   };
 }
 
+interface ContactRow {
+  eyebrow: string;
+  heading_line1: string;
+  heading_line2_prefix: string;
+  heading_highlight: string;
+  email: string;
+  instagram_label: string;
+  instagram_url: string;
+  whatsapp_label: string;
+  whatsapp_url: string;
+  active_image_id: string;
+  updated_at?: string;
+}
+
+export function mapContactRowsToContent(
+  headerRow: Partial<ContactRow> | null | undefined,
+  imageRows: GradeImageRow[] | null | undefined
+): ContactContent {
+  const images: GradeImageItem[] =
+    Array.isArray(imageRows) && imageRows.length > 0
+      ? imageRows.slice(0, 6).map((row) => ({
+          id: row.id,
+          title: row.title,
+          imageUrl: row.image_url || "/posters/stage-lights.jpg",
+        }))
+      : DEFAULT_SITE_CONTENT.contact.images;
+
+  const activeId =
+    headerRow?.active_image_id &&
+    images.some((img) => img.id === headerRow.active_image_id)
+      ? headerRow.active_image_id
+      : images[0]?.id ?? DEFAULT_SITE_CONTENT.contact.activeImageId;
+
+  return {
+    eyebrow: headerRow?.eyebrow ?? DEFAULT_SITE_CONTENT.contact.eyebrow,
+    headingLine1:
+      headerRow?.heading_line1 ?? DEFAULT_SITE_CONTENT.contact.headingLine1,
+    headingLine2Prefix:
+      headerRow?.heading_line2_prefix ??
+      DEFAULT_SITE_CONTENT.contact.headingLine2Prefix,
+    headingHighlight:
+      headerRow?.heading_highlight ??
+      DEFAULT_SITE_CONTENT.contact.headingHighlight,
+    email: headerRow?.email ?? DEFAULT_SITE_CONTENT.contact.email,
+    instagramLabel:
+      headerRow?.instagram_label ?? DEFAULT_SITE_CONTENT.contact.instagramLabel,
+    instagramUrl:
+      headerRow?.instagram_url ?? DEFAULT_SITE_CONTENT.contact.instagramUrl,
+    whatsappLabel:
+      headerRow?.whatsapp_label ?? DEFAULT_SITE_CONTENT.contact.whatsappLabel,
+    whatsappUrl:
+      headerRow?.whatsapp_url ?? DEFAULT_SITE_CONTENT.contact.whatsappUrl,
+    activeImageId: activeId,
+    images,
+  };
+}
+
+export function mapContactHeaderToRow(contact: ContactContent): ContactRow {
+  return {
+    eyebrow: contact.eyebrow,
+    heading_line1: contact.headingLine1,
+    heading_line2_prefix: contact.headingLine2Prefix,
+    heading_highlight: contact.headingHighlight,
+    email: contact.email,
+    instagram_label: contact.instagramLabel,
+    instagram_url: contact.instagramUrl,
+    whatsapp_label: contact.whatsappLabel,
+    whatsapp_url: contact.whatsappUrl,
+    active_image_id:
+      contact.activeImageId || contact.images[0]?.id || "stage-lights",
+  };
+}
+
+export function mapContactImagesToRows(
+  images: GradeImageItem[],
+  updatedAt: string
+): GradeImageRow[] {
+  return images.slice(0, 6).map((img, idx) => ({
+    id: img.id,
+    title: img.title,
+    image_url: img.imageUrl || "/posters/stage-lights.jpg",
+    sort_order: idx,
+    updated_at: updatedAt,
+  }));
+}
+
 export function mergeSiteContent(
   raw: Partial<SiteContent> | null | undefined
 ): SiteContent {
@@ -484,7 +573,13 @@ export function mergeSiteContent(
         ? raw.process.steps
         : DEFAULT_SITE_CONTENT.process.steps,
     },
-    contact: { ...DEFAULT_SITE_CONTENT.contact, ...raw.contact },
+    contact: {
+      ...DEFAULT_SITE_CONTENT.contact,
+      ...raw.contact,
+      images: Array.isArray(raw.contact?.images)
+        ? raw.contact.images.slice(0, 6)
+        : DEFAULT_SITE_CONTENT.contact.images,
+    },
     footer: { ...DEFAULT_SITE_CONTENT.footer, ...raw.footer },
   };
 }
@@ -514,6 +609,8 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       gradeImagesRes,
       aboutRes,
       processRes,
+      contactRes,
+      contactImagesRes,
       siteRes,
     ] = await withTimeout(
       Promise.all([
@@ -571,6 +668,15 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
           .eq("id", CMS_ROW_ID)
           .maybeSingle(),
         client
+          .from("contact_content")
+          .select("*")
+          .eq("id", CMS_ROW_ID)
+          .maybeSingle(),
+        client
+          .from("contact_images")
+          .select("*")
+          .order("sort_order", { ascending: true }),
+        client
           .from("site_content")
           .select("content, updated_at")
           .eq("id", CMS_ROW_ID)
@@ -600,6 +706,11 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       gradeImagesRes.data.length > 0;
     const hasAbout = !aboutRes.error && Boolean(aboutRes.data);
     const hasProcess = !processRes.error && Boolean(processRes.data);
+    const hasContact = !contactRes.error && Boolean(contactRes.data);
+    const hasContactImages =
+      !contactImagesRes.error &&
+      Array.isArray(contactImagesRes.data) &&
+      contactImagesRes.data.length > 0;
     const hasSite = !siteRes.error && Boolean(siteRes.data?.content);
 
     if (
@@ -614,6 +725,8 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       !hasGradeImages &&
       !hasAbout &&
       !hasProcess &&
+      !hasContact &&
+      !hasContactImages &&
       !hasSite
     ) {
       return {
@@ -627,6 +740,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
           grade: GRADE_FALLBACK_CONTENT,
           about: ABOUT_FALLBACK_CONTENT,
           process: PROCESS_FALLBACK_CONTENT,
+          contact: CONTACT_FALLBACK_CONTENT,
         },
         source: "default",
         updatedAt: null,
@@ -675,6 +789,13 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       process: hasProcess
         ? mapProcessRowToContent(processRes.data as ProcessRow)
         : PROCESS_FALLBACK_CONTENT,
+      contact:
+        hasContact || hasContactImages
+          ? mapContactRowsToContent(
+              contactRes.data as ContactRow | null,
+              contactImagesRes.data as GradeImageRow[] | null
+            )
+          : CONTACT_FALLBACK_CONTENT,
     };
 
     const updatedAt =
@@ -686,6 +807,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       (gradeRes.data as GradeRow | null)?.updated_at ??
       (aboutRes.data as AboutRow | null)?.updated_at ??
       (processRes.data as ProcessRow | null)?.updated_at ??
+      (contactRes.data as ContactRow | null)?.updated_at ??
       siteRes.data?.updated_at ??
       null;
 

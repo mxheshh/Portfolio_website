@@ -5,6 +5,8 @@ import {
   mapAboutContentToRow,
   mapAftermoviesFilmsToRows,
   mapAftermoviesHeaderToRow,
+  mapContactHeaderToRow,
+  mapContactImagesToRows,
   mapGradeHeaderToRow,
   mapGradeImagesToRows,
   mapHeroContentToRow,
@@ -72,19 +74,26 @@ export async function PUT(request: Request) {
       updatedAt
     );
     const gradeImageRows = mapGradeImagesToRows(merged.grade.images, updatedAt);
+    const contactImageRows = mapContactImagesToRows(
+      merged.contact.images,
+      updatedAt
+    );
 
     const promotionIds = promotionFilmRows.map((r) => r.id);
     const aftermovieIds = aftermoviesFilmRows.map((r) => r.id);
     const gradeImageIds = gradeImageRows.map((r) => r.id);
+    const contactImageIds = contactImageRows.map((r) => r.id);
 
     const [
       { data: existingPromoRows },
       { data: existingAfterRows },
       { data: existingGradeRows },
+      { data: existingContactRows },
     ] = await Promise.all([
       client.from("promotion_films").select("id"),
       client.from("aftermovies_films").select("id"),
       client.from("grade_images").select("id"),
+      client.from("contact_images").select("id"),
     ]);
 
     const promoIdsToDelete = (existingPromoRows ?? [])
@@ -98,6 +107,10 @@ export async function PUT(request: Request) {
     const gradeIdsToDelete = (existingGradeRows ?? [])
       .map((r) => r.id as string)
       .filter((id) => !gradeImageIds.includes(id));
+
+    const contactIdsToDelete = (existingContactRows ?? [])
+      .map((r) => r.id as string)
+      .filter((id) => !contactImageIds.includes(id));
 
     const [
       heroRes,
@@ -114,6 +127,9 @@ export async function PUT(request: Request) {
       gradeDeleteRes,
       aboutRes,
       processRes,
+      contactRes,
+      contactImagesRes,
+      contactDeleteRes,
       siteRes,
     ] = await Promise.all([
       client.from("hero_content").upsert(
@@ -204,6 +220,22 @@ export async function PUT(request: Request) {
         },
         { onConflict: "id" }
       ),
+      client.from("contact_content").upsert(
+        {
+          id: CMS_ROW_ID,
+          ...mapContactHeaderToRow(merged.contact),
+          updated_at: updatedAt,
+        },
+        { onConflict: "id" }
+      ),
+      contactImageRows.length > 0
+        ? client
+            .from("contact_images")
+            .upsert(contactImageRows, { onConflict: "id" })
+        : Promise.resolve({ error: null }),
+      contactIdsToDelete.length > 0
+        ? client.from("contact_images").delete().in("id", contactIdsToDelete)
+        : Promise.resolve({ error: null }),
       client.from("site_content").upsert(
         {
           id: CMS_ROW_ID,
@@ -229,6 +261,9 @@ export async function PUT(request: Request) {
       gradeDeleteRes.error ??
       aboutRes.error ??
       processRes.error ??
+      contactRes.error ??
+      contactImagesRes.error ??
+      contactDeleteRes.error ??
       siteRes.error;
     if (error) {
       return NextResponse.json(

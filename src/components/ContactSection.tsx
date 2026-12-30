@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
 import type { ContactContent } from "@/types/cms";
 import Reveal from "./Reveal";
@@ -9,8 +10,17 @@ interface ContactSectionProps {
 export default function ContactSection({
   content = DEFAULT_SITE_CONTENT.contact,
 }: ContactSectionProps) {
+  const activeImage =
+    content.images?.find((img) => img.id === content.activeImageId) ??
+    content.images?.[0];
+  const bgUrl = activeImage?.imageUrl || "/posters/stage-lights.jpg";
+
   return (
-    <section id="contact" className="contact">
+    <section
+      id="contact"
+      className="contact"
+      style={{ "--contact-bg": `url("${bgUrl}")` } as CSSProperties}
+    >
       <Reveal>
         <small>{content.eyebrow}</small>
         <h2 className="serif">

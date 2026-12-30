@@ -3,6 +3,7 @@
 import type { CmsSectionKey, SiteContent } from "@/types/cms";
 import AboutSectionEditor from "./AboutSectionEditor";
 import AfterMoviesSectionEditor from "./AfterMoviesSectionEditor";
+import ContactSectionEditor from "./ContactSectionEditor";
 import GradeSectionEditor from "./GradeSectionEditor";
 import PromotionSectionEditor from "./PromotionSectionEditor";
 
@@ -400,62 +401,12 @@ export default function SectionEditor({
 
     case "contact": {
       const c = content.contact;
-      const update = (patch: Partial<typeof c>) =>
-        onChange("contact", { ...c, ...patch });
       return (
-        <div className="cms-editor-card">
-          <TextField
-            label="Eyebrow"
-            value={c.eyebrow}
-            onChange={(eyebrow) => update({ eyebrow })}
-          />
-          <TextField
-            label="Heading Line 1"
-            value={c.headingLine1}
-            onChange={(headingLine1) => update({ headingLine1 })}
-          />
-          <div className="cms-row-2">
-            <TextField
-              label="Heading Line 2 Prefix"
-              value={c.headingLine2Prefix}
-              onChange={(headingLine2Prefix) => update({ headingLine2Prefix })}
-            />
-            <TextField
-              label="Heading Highlight (Italic)"
-              value={c.headingHighlight}
-              onChange={(headingHighlight) => update({ headingHighlight })}
-            />
-          </div>
-          <TextField
-            label="Email Address"
-            value={c.email}
-            onChange={(email) => update({ email })}
-          />
-          <div className="cms-row-2">
-            <TextField
-              label="Instagram Label"
-              value={c.instagramLabel}
-              onChange={(instagramLabel) => update({ instagramLabel })}
-            />
-            <TextField
-              label="Instagram URL"
-              value={c.instagramUrl}
-              onChange={(instagramUrl) => update({ instagramUrl })}
-            />
-          </div>
-          <div className="cms-row-2">
-            <TextField
-              label="WhatsApp Label"
-              value={c.whatsappLabel}
-              onChange={(whatsappLabel) => update({ whatsappLabel })}
-            />
-            <TextField
-              label="WhatsApp URL"
-              value={c.whatsappUrl}
-              onChange={(whatsappUrl) => update({ whatsappUrl })}
-            />
-          </div>
-        </div>
+        <ContactSectionEditor
+          section={c}
+          adminPassword={adminPassword}
+          onUpdate={(patch) => onChange("contact", { ...c, ...patch })}
+        />
       );
     }
 

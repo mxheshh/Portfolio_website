@@ -283,6 +283,19 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     instagramUrl: "https://www.instagram.com/mxheshh_k11/",
     whatsappLabel: "WhatsApp · +91 93708 63774",
     whatsappUrl: "https://wa.me/919370863774",
+    activeImageId: "stage-lights",
+    images: [
+      {
+        id: "stage-lights",
+        title: "Stage Lights",
+        imageUrl: "/posters/stage-lights.jpg",
+      },
+      {
+        id: "rim-bts",
+        title: "RIM Behind the Scenes",
+        imageUrl: "/posters/rim-bts.jpg",
+      },
+    ],
   },
   footer: {
     copyrightName: "Maheshh K",

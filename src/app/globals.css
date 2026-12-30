@@ -1523,7 +1523,7 @@
         inset: 0;
         z-index: -1;
         background: linear-gradient(90deg, #0a0a0b 16%, #0a0a0bbd 43%, transparent 88%),
-          linear-gradient(#0a0a0b, transparent 32%, transparent 55%, #0a0a0b 94%), url("/posters/stage-lights.jpg") right center/78% 100% no-repeat
+          linear-gradient(#0a0a0b, transparent 32%, transparent 55%, #0a0a0b 94%), var(--contact-bg, url("/posters/stage-lights.jpg")) right center/78% 100% no-repeat
       }
 
       .contact h2 {
@@ -2337,7 +2337,7 @@
         inset: 0 0 auto;
         height: clamp(280px, 86vw, 460px);
         z-index: -1;
-        background: linear-gradient(#0a0a0b 12%, transparent 34%, #0a0a0b35 50%, #0a0a0b 99%), url("/posters/rim-bts.jpg") center 79%/cover
+        background: linear-gradient(#0a0a0b 12%, transparent 34%, #0a0a0b35 50%, #0a0a0b 99%), var(--contact-bg, url("/posters/rim-bts.jpg")) center 79%/cover
       }
 
       .contact small {

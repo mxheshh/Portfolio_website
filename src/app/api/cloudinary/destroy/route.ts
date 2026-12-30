@@ -84,7 +84,11 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
       filmId?: string;
-      table?: "promotion_films" | "aftermovies_films" | "grade_images";
+      table?:
+        | "promotion_films"
+        | "aftermovies_films"
+        | "grade_images"
+        | "contact_images";
       urls?: string[];
     };
 
@@ -116,7 +120,9 @@ export async function POST(request: Request) {
           ? "aftermovies_films"
           : body.table === "grade_images"
             ? "grade_images"
-            : "promotion_films";
+            : body.table === "contact_images"
+              ? "contact_images"
+              : "promotion_films";
       const client = getSupabaseWriteClient();
       if (client) {
         const { error } = await client
