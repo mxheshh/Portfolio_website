@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_SITE_CONTENT, FEATURED_FILM } from "@/data/portfolio";
 import type { Film, HeroContent } from "@/types/cms";
+import FallbackImage from "./FallbackImage";
 
 interface HeroProps {
   content?: HeroContent;
@@ -55,8 +55,9 @@ export default function Hero({
   return (
     <header ref={headerRef} className="hero">
       <div className="hero-bg">
-        <Image
+        <FallbackImage
           src={content.backgroundUrl || "/setup.jpg"}
+          fallbackSrc="/setup.jpg"
           alt="Editing setup"
           fill
           priority

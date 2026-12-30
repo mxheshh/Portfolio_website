@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Film } from "@/types/cms";
+import FallbackImage from "./FallbackImage";
 
 interface FilmCardProps {
   film: Film;
@@ -21,9 +21,10 @@ export default function FilmCard({
   const [isPlaying, setIsPlaying] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const posterSrc = film.posterUrl || `/posters/${film.id}.jpg`;
-  const hoverPreviewSrc =
-    film.previewUrl || film.videoUrl || `/previews/${film.id}.mp4`;
+  const localPoster = `/posters/${film.id}.jpg`;
+  const localPreview = `/previews/${film.id}.mp4`;
+  const posterSrc = film.posterUrl || localPoster;
+  const hoverPreviewSrc = film.previewUrl || film.videoUrl || localPreview;
 
   const stopPreview = () => {
     if (timerRef.current) {
@@ -66,8 +67,9 @@ export default function FilmCard({
       }}
     >
       <span className="thumb">
-        <Image
+        <FallbackImage
           src={posterSrc}
+          fallbackSrc={localPoster}
           alt={film.title}
           fill
           loading="lazy"
@@ -83,6 +85,11 @@ export default function FilmCard({
             preload="auto"
             aria-hidden="true"
             onPlaying={() => setIsPlaying(true)}
+            onError={() => {
+              if (previewSrc !== localPreview) {
+                setPreviewSrc(localPreview);
+              }
+            }}
           />
         ) : null}
         <span className="play" />

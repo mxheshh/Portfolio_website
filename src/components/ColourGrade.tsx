@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
 import type { GradeContent } from "@/types/cms";
+import FallbackImage from "./FallbackImage";
 import Reveal from "./Reveal";
 
 interface ColourGradeProps {
@@ -31,17 +31,19 @@ export default function ColourGrade({
         </div>
       </Reveal>
       <Reveal className="compare">
-        <Image
+        <FallbackImage
           className="raw"
           src={imageSrc}
+          fallbackSrc="/posters/umang.jpg"
           alt={activeImage?.title ? `${activeImage.title} — muted` : "Muted colour"}
           fill
           loading="lazy"
           sizes="(max-width: 900px) 100vw, 60vw"
         />
-        <Image
+        <FallbackImage
           className="graded"
           src={imageSrc}
+          fallbackSrc="/posters/umang.jpg"
           alt={activeImage?.title ? `${activeImage.title} — final` : "Full colour"}
           fill
           loading="lazy"

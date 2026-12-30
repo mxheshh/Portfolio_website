@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { DEFAULT_SITE_CONTENT } from "@/data/portfolio";
 import type { AboutContent } from "@/types/cms";
+import FallbackImage from "./FallbackImage";
 import Reveal from "./Reveal";
 
 interface AboutSectionProps {
@@ -13,8 +13,9 @@ export default function AboutSection({
   return (
     <section id="about" className="about">
       <Reveal className="photo">
-        <Image
+        <FallbackImage
           src={content.photoUrl || "/my-photo.jpg"}
+          fallbackSrc="/my-photo.jpg"
           alt="Portrait of Maheshh K"
           width={800}
           height={1000}

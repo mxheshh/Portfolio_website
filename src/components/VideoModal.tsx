@@ -11,6 +11,7 @@ interface VideoModalProps {
 export default function VideoModal({ film, onClose }: VideoModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [hasError, setHasError] = useState(false);
+  const [useLocalFallback, setUseLocalFallback] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -18,6 +19,7 @@ export default function VideoModal({ film, onClose }: VideoModalProps) {
 
     if (film) {
       setHasError(false);
+      setUseLocalFallback(false);
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -26,8 +28,18 @@ export default function VideoModal({ film, onClose }: VideoModalProps) {
     }
   }, [film]);
 
-  const videoSrc = film ? film.videoUrl || `/films/${film.id}.mp4` : "";
-  const posterSrc = film ? film.posterUrl || `/posters/${film.id}.jpg` : "";
+  const localVideo = film ? `/films/${film.id}.mp4` : "";
+  const localPoster = film ? `/posters/${film.id}.jpg` : "";
+  const videoSrc = film
+    ? useLocalFallback
+      ? localVideo
+      : film.videoUrl || localVideo
+    : "";
+  const posterSrc = film
+    ? useLocalFallback
+      ? localPoster
+      : film.posterUrl || localPoster
+    : "";
 
   return (
     <dialog
@@ -56,14 +68,20 @@ export default function VideoModal({ film, onClose }: VideoModalProps) {
             <p>This video couldn’t load. Please try again.</p>
           ) : (
             <video
-              key={film.id}
+              key={`${film.id}-${useLocalFallback ? "local" : "primary"}`}
               controls
               autoPlay
               playsInline
               preload="auto"
               poster={posterSrc}
               src={videoSrc}
-              onError={() => setHasError(true)}
+              onError={() => {
+                if (!useLocalFallback && videoSrc !== localVideo) {
+                  setUseLocalFallback(true);
+                } else {
+                  setHasError(true);
+                }
+              }}
             />
           )
         ) : null}
