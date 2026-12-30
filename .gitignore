@@ -1,3 +1,10 @@
-# Local editing masters. The site uses the web exports in films/.
+# Local editing masters. The site uses the web exports in public/films/.
 /Promo/*.mp4
 /after movie/*.mp4
+
+# Next.js
+/node_modules
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
