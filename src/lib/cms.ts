@@ -8,6 +8,8 @@ import type {
   HeroContent,
   NavbarContent,
   NavLinkItem,
+  ProcessContent,
+  ProcessStepData,
   SiteContent,
   StatItemData,
   StatsContent,
@@ -27,6 +29,8 @@ export const AFTERMOVIES_FALLBACK_CONTENT: FilmsSectionContent =
   DEFAULT_SITE_CONTENT.aftermovies;
 export const GRADE_FALLBACK_CONTENT: GradeContent = DEFAULT_SITE_CONTENT.grade;
 export const ABOUT_FALLBACK_CONTENT: AboutContent = DEFAULT_SITE_CONTENT.about;
+export const PROCESS_FALLBACK_CONTENT: ProcessContent =
+  DEFAULT_SITE_CONTENT.process;
 
 function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -395,6 +399,33 @@ export function mapAboutContentToRow(about: AboutContent): AboutRow {
   };
 }
 
+interface ProcessRow {
+  eyebrow: string;
+  heading: string;
+  steps: ProcessStepData[];
+  updated_at?: string;
+}
+
+export function mapProcessRowToContent(
+  row: Partial<ProcessRow>
+): ProcessContent {
+  return {
+    eyebrow: row.eyebrow ?? DEFAULT_SITE_CONTENT.process.eyebrow,
+    heading: row.heading ?? DEFAULT_SITE_CONTENT.process.heading,
+    steps: Array.isArray(row.steps)
+      ? row.steps
+      : DEFAULT_SITE_CONTENT.process.steps,
+  };
+}
+
+export function mapProcessContentToRow(process: ProcessContent): ProcessRow {
+  return {
+    eyebrow: process.eyebrow,
+    heading: process.heading,
+    steps: process.steps,
+  };
+}
+
 export function mergeSiteContent(
   raw: Partial<SiteContent> | null | undefined
 ): SiteContent {
@@ -482,6 +513,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       gradeRes,
       gradeImagesRes,
       aboutRes,
+      processRes,
       siteRes,
     ] = await withTimeout(
       Promise.all([
@@ -534,6 +566,11 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
           .eq("id", CMS_ROW_ID)
           .maybeSingle(),
         client
+          .from("process_content")
+          .select("*")
+          .eq("id", CMS_ROW_ID)
+          .maybeSingle(),
+        client
           .from("site_content")
           .select("content, updated_at")
           .eq("id", CMS_ROW_ID)
@@ -562,6 +599,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       Array.isArray(gradeImagesRes.data) &&
       gradeImagesRes.data.length > 0;
     const hasAbout = !aboutRes.error && Boolean(aboutRes.data);
+    const hasProcess = !processRes.error && Boolean(processRes.data);
     const hasSite = !siteRes.error && Boolean(siteRes.data?.content);
 
     if (
@@ -575,6 +613,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       !hasGrade &&
       !hasGradeImages &&
       !hasAbout &&
+      !hasProcess &&
       !hasSite
     ) {
       return {
@@ -587,6 +626,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
           aftermovies: AFTERMOVIES_FALLBACK_CONTENT,
           grade: GRADE_FALLBACK_CONTENT,
           about: ABOUT_FALLBACK_CONTENT,
+          process: PROCESS_FALLBACK_CONTENT,
         },
         source: "default",
         updatedAt: null,
@@ -632,6 +672,9 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       about: hasAbout
         ? mapAboutRowToContent(aboutRes.data as AboutRow)
         : ABOUT_FALLBACK_CONTENT,
+      process: hasProcess
+        ? mapProcessRowToContent(processRes.data as ProcessRow)
+        : PROCESS_FALLBACK_CONTENT,
     };
 
     const updatedAt =
@@ -642,6 +685,7 @@ export async function getSiteContent(): Promise<CmsFetchResult> {
       (aftermoviesRes.data as PromotionRow | null)?.updated_at ??
       (gradeRes.data as GradeRow | null)?.updated_at ??
       (aboutRes.data as AboutRow | null)?.updated_at ??
+      (processRes.data as ProcessRow | null)?.updated_at ??
       siteRes.data?.updated_at ??
       null;
 

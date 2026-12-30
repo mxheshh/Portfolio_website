@@ -9,6 +9,7 @@ import {
   mapGradeImagesToRows,
   mapHeroContentToRow,
   mapNavbarContentToRow,
+  mapProcessContentToRow,
   mapPromotionFilmsToRows,
   mapPromotionHeaderToRow,
   mapStatsContentToRow,
@@ -112,6 +113,7 @@ export async function PUT(request: Request) {
       gradeImagesRes,
       gradeDeleteRes,
       aboutRes,
+      processRes,
       siteRes,
     ] = await Promise.all([
       client.from("hero_content").upsert(
@@ -194,6 +196,14 @@ export async function PUT(request: Request) {
         },
         { onConflict: "id" }
       ),
+      client.from("process_content").upsert(
+        {
+          id: CMS_ROW_ID,
+          ...mapProcessContentToRow(merged.process),
+          updated_at: updatedAt,
+        },
+        { onConflict: "id" }
+      ),
       client.from("site_content").upsert(
         {
           id: CMS_ROW_ID,
@@ -218,6 +228,7 @@ export async function PUT(request: Request) {
       gradeImagesRes.error ??
       gradeDeleteRes.error ??
       aboutRes.error ??
+      processRes.error ??
       siteRes.error;
     if (error) {
       return NextResponse.json(

@@ -302,6 +302,26 @@ export default function SectionEditor({
       const p = content.process;
       const update = (patch: Partial<typeof p>) =>
         onChange("process", { ...p, ...patch });
+
+      const addStep = () => {
+        const nextNum = String(p.steps.length + 1).padStart(2, "0");
+        update({
+          steps: [
+            ...p.steps,
+            {
+              num: nextNum,
+              title: "New Step",
+              description: "Describe what happens in this stage.",
+            },
+          ],
+        });
+      };
+
+      const removeStep = (idx: number) => {
+        if (p.steps.length <= 1) return;
+        update({ steps: p.steps.filter((_, i) => i !== idx) });
+      };
+
       return (
         <div className="cms-editor-card">
           <div className="cms-row-2">
@@ -316,10 +336,32 @@ export default function SectionEditor({
               onChange={(heading) => update({ heading })}
             />
           </div>
+          <div className="cms-promo-bar">
+            <span className="cms-promo-count">
+              Workflow Steps ({p.steps.length})
+            </span>
+            <button
+              type="button"
+              className="cms-btn primary"
+              onClick={addStep}
+            >
+              + Add Step
+            </button>
+          </div>
           {p.steps.map((step, idx) => (
             <div key={idx} className="cms-subcard">
               <div className="cms-subcard-head">
                 <span>STEP #{idx + 1}</span>
+                {p.steps.length > 1 ? (
+                  <button
+                    type="button"
+                    className="cms-btn danger"
+                    style={{ padding: "3px 8px", fontSize: "11px" }}
+                    onClick={() => removeStep(idx)}
+                  >
+                    Remove
+                  </button>
+                ) : null}
               </div>
               <div className="cms-row-2">
                 <TextField
