@@ -30,6 +30,7 @@ export interface HeroContent {
   secondaryCtaLabel: string;
   recLabel: string;
   cameraInfo: string;
+  backgroundUrl?: string;
 }
 
 export interface NavLinkItem {

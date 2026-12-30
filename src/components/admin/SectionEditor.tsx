@@ -5,6 +5,7 @@ import AboutSectionEditor from "./AboutSectionEditor";
 import AfterMoviesSectionEditor from "./AfterMoviesSectionEditor";
 import ContactSectionEditor from "./ContactSectionEditor";
 import GradeSectionEditor from "./GradeSectionEditor";
+import HeroSectionEditor from "./HeroSectionEditor";
 import PromotionSectionEditor from "./PromotionSectionEditor";
 
 interface SectionEditorProps {
@@ -66,62 +67,12 @@ export default function SectionEditor({
   switch (section) {
     case "hero": {
       const h = content.hero;
-      const update = (patch: Partial<typeof h>) =>
-        onChange("hero", { ...h, ...patch });
       return (
-        <div className="cms-editor-card">
-          <TextField
-            label="Role / Credit Tagline"
-            value={h.credit}
-            onChange={(credit) => update({ credit })}
-          />
-          <TextField
-            label="Heading Line 1"
-            value={h.titlePrefix}
-            onChange={(titlePrefix) => update({ titlePrefix })}
-          />
-          <div className="cms-row-2">
-            <TextField
-              label="Heading Line 2 Prefix"
-              value={h.titleLine2}
-              onChange={(titleLine2) => update({ titleLine2 })}
-            />
-            <TextField
-              label="Heading Highlight (Italic)"
-              value={h.titleHighlight}
-              onChange={(titleHighlight) => update({ titleHighlight })}
-            />
-          </div>
-          <TextAreaField
-            label="Hero Description"
-            value={h.description}
-            onChange={(description) => update({ description })}
-          />
-          <div className="cms-row-2">
-            <TextField
-              label="Primary CTA Button"
-              value={h.primaryCtaLabel}
-              onChange={(primaryCtaLabel) => update({ primaryCtaLabel })}
-            />
-            <TextField
-              label="Secondary CTA Link"
-              value={h.secondaryCtaLabel}
-              onChange={(secondaryCtaLabel) => update({ secondaryCtaLabel })}
-            />
-          </div>
-          <div className="cms-row-2">
-            <TextField
-              label="Viewfinder REC Label"
-              value={h.recLabel}
-              onChange={(recLabel) => update({ recLabel })}
-            />
-            <TextField
-              label="Camera Metadata"
-              value={h.cameraInfo}
-              onChange={(cameraInfo) => update({ cameraInfo })}
-            />
-          </div>
-        </div>
+        <HeroSectionEditor
+          section={h}
+          adminPassword={adminPassword}
+          onUpdate={(patch) => onChange("hero", { ...h, ...patch })}
+        />
       );
     }
 

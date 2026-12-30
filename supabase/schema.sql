@@ -11,6 +11,7 @@ create table if not exists public.hero_content (
   secondary_cta_label text not null,
   rec_label text not null,
   camera_info text not null,
+  background_url text not null default '/setup.jpg',
   updated_at timestamptz not null default now()
 );
 

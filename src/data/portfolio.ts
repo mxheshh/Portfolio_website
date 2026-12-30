@@ -208,6 +208,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     secondaryCtaLabel: "View Work",
     recLabel: "REC",
     cameraInfo: "4K · 24FPS · ISO 800 · f/1.8",
+    backgroundUrl: "/setup.jpg",
   },
   navbar: {
     brandPrefix: "Maheshh",

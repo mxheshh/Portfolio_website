@@ -56,7 +56,7 @@ export default function Hero({
     <header ref={headerRef} className="hero">
       <div className="hero-bg">
         <Image
-          src="/setup.jpg"
+          src={content.backgroundUrl || "/setup.jpg"}
           alt="Editing setup"
           fill
           priority

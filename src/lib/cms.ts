@@ -61,6 +61,7 @@ interface HeroRow {
   secondary_cta_label: string;
   rec_label: string;
   camera_info: string;
+  background_url?: string;
   updated_at?: string;
 }
 
@@ -78,6 +79,8 @@ export function mapHeroRowToContent(row: Partial<HeroRow>): HeroContent {
       row.secondary_cta_label ?? DEFAULT_SITE_CONTENT.hero.secondaryCtaLabel,
     recLabel: row.rec_label ?? DEFAULT_SITE_CONTENT.hero.recLabel,
     cameraInfo: row.camera_info ?? DEFAULT_SITE_CONTENT.hero.cameraInfo,
+    backgroundUrl:
+      row.background_url || DEFAULT_SITE_CONTENT.hero.backgroundUrl,
   };
 }
 
@@ -92,6 +95,7 @@ export function mapHeroContentToRow(hero: HeroContent): HeroRow {
     secondary_cta_label: hero.secondaryCtaLabel,
     rec_label: hero.recLabel,
     camera_info: hero.cameraInfo,
+    background_url: hero.backgroundUrl || "/setup.jpg",
   };
 }
 
