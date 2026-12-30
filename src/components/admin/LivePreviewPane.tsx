@@ -1,127 +1,172 @@
 "use client";
 
-import { useState } from "react";
-import type { CmsSectionKey, Film, SiteContent } from "@/types/cms";
-import AboutSection from "../AboutSection";
-import AfterMoviesSection from "../AfterMoviesSection";
-import ColourGrade from "../ColourGrade";
-import ContactSection from "../ContactSection";
-import Footer from "../Footer";
-import Hero from "../Hero";
-import Marquee from "../Marquee";
-import Navbar from "../Navbar";
-import ProcessSection from "../ProcessSection";
-import PromotionSection from "../PromotionSection";
-import Stats from "../Stats";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CmsSectionKey, SiteContent } from "@/types/cms";
 
 interface LivePreviewPaneProps {
   section: CmsSectionKey;
   content: SiteContent;
 }
 
+type ViewportPreset = "desktop" | "tablet" | "mobile" | "custom";
+
 export default function LivePreviewPane({
   section,
   content,
 }: LivePreviewPaneProps) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const [previewAll, setPreviewAll] = useState(false);
+  const [hideText, setHideText] = useState(false);
+  const [preset, setPreset] = useState<ViewportPreset>("desktop");
+  const [customWidth, setCustomWidth] = useState<number>(1024);
+  const [ready, setReady] = useState(false);
 
-  const featuredFilm: Film =
-    content.aftermovies.films.find((f) => f.id === "kartx") ??
-    content.aftermovies.films[0] ??
-    content.promotion.films[0];
+  const pushUpdate = useCallback(() => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      {
+        type: "CMS_PREVIEW_UPDATE",
+        content,
+        section,
+        previewAll,
+        hideText,
+      },
+      window.location.origin
+    );
+  }, [content, section, previewAll, hideText]);
 
-  const noopOpen = () => {};
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === "CMS_PREVIEW_READY") {
+        setReady(true);
+        pushUpdate();
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [pushUpdate]);
 
-  const renderSelected = () => {
-    switch (section) {
-      case "hero":
-        return (
-          <Hero
-            content={content.hero}
-            featuredFilm={featuredFilm}
-            onOpenVideo={noopOpen}
-          />
-        );
-      case "navbar":
-        return <Navbar content={content.navbar} />;
-      case "marquee":
-        return <Marquee content={content.marquee} />;
-      case "stats":
-        return <Stats content={content.stats} />;
-      case "promotion":
-        return (
-          <PromotionSection
-            content={content.promotion}
-            isModalOpen={false}
-            onOpenVideo={noopOpen}
-          />
-        );
-      case "aftermovies":
-        return (
-          <AfterMoviesSection
-            content={content.aftermovies}
-            isModalOpen={false}
-            onOpenVideo={noopOpen}
-          />
-        );
-      case "grade":
-        return <ColourGrade content={content.grade} />;
-      case "about":
-        return <AboutSection content={content.about} />;
-      case "process":
-        return <ProcessSection content={content.process} />;
-      case "contact":
-        return <ContactSection content={content.contact} />;
-      case "footer":
-        return <Footer content={content.footer} />;
+  useEffect(() => {
+    if (ready) {
+      pushUpdate();
     }
-  };
+  }, [ready, pushUpdate]);
+
+  const frameWidth =
+    preset === "desktop"
+      ? "100%"
+      : preset === "tablet"
+        ? "768px"
+        : preset === "mobile"
+          ? "390px"
+          : `${customWidth}px`;
+
+  const widthLabel =
+    preset === "desktop"
+      ? "100%"
+      : preset === "tablet"
+        ? "768px"
+        : preset === "mobile"
+          ? "390px"
+          : `${customWidth}px`;
 
   return (
     <div className="cms-preview-panel">
       <div className="cms-preview-bar">
-        <span>LIVE PREVIEW · {previewAll ? "FULL PAGE" : section.toUpperCase()}</span>
-        <button
-          type="button"
-          className="cms-btn"
-          style={{ padding: "4px 10px", fontSize: "11px" }}
-          onClick={() => setPreviewAll((prev) => !prev)}
-        >
-          {previewAll ? "Focus Section" : "Full Page"}
-        </button>
+        <div className="cms-preview-bar-left">
+          <span className="cms-pill emerald">● LIVE</span>
+          <span>
+            {previewAll ? "FULL PAGE" : section.toUpperCase()} · {widthLabel}
+          </span>
+        </div>
+
+        <div className="cms-preview-controls">
+          <div className="cms-vp-group" role="group" aria-label="Viewport size">
+            <button
+              type="button"
+              className={`cms-vp-btn${preset === "desktop" ? " active" : ""}`}
+              onClick={() => setPreset("desktop")}
+            >
+              Desktop
+            </button>
+            <button
+              type="button"
+              className={`cms-vp-btn${preset === "tablet" ? " active" : ""}`}
+              onClick={() => {
+                setPreset("tablet");
+                setCustomWidth(768);
+              }}
+            >
+              Tablet
+            </button>
+            <button
+              type="button"
+              className={`cms-vp-btn${preset === "mobile" ? " active" : ""}`}
+              onClick={() => {
+                setPreset("mobile");
+                setCustomWidth(390);
+              }}
+            >
+              Mobile
+            </button>
+          </div>
+
+          <input
+            type="range"
+            className="cms-vp-slider"
+            aria-label="Resize preview width"
+            min={320}
+            max={1280}
+            value={
+              preset === "desktop"
+                ? 1280
+                : preset === "tablet"
+                  ? 768
+                  : preset === "mobile"
+                    ? 390
+                    : customWidth
+            }
+            onChange={(e) => {
+              setPreset("custom");
+              setCustomWidth(Number(e.target.value));
+            }}
+          />
+
+          <button
+            type="button"
+            className={`cms-btn${hideText ? " active" : ""}`}
+            style={{ padding: "4px 10px", fontSize: "11px" }}
+            onClick={() => setHideText((prev) => !prev)}
+          >
+            {hideText ? "Show Text" : "Hide Text"}
+          </button>
+
+          <button
+            type="button"
+            className={`cms-btn${previewAll ? " active" : ""}`}
+            style={{ padding: "4px 10px", fontSize: "11px" }}
+            onClick={() => setPreviewAll((prev) => !prev)}
+          >
+            {previewAll ? "Focus Section" : "Full Page"}
+          </button>
+        </div>
       </div>
-      <div className="cms-preview-body">
-        {previewAll ? (
-          <>
-            <Navbar content={content.navbar} />
-            <Hero
-              content={content.hero}
-              featuredFilm={featuredFilm}
-              onOpenVideo={noopOpen}
-            />
-            <Marquee content={content.marquee} />
-            <Stats content={content.stats} />
-            <PromotionSection
-              content={content.promotion}
-              isModalOpen={false}
-              onOpenVideo={noopOpen}
-            />
-            <AfterMoviesSection
-              content={content.aftermovies}
-              isModalOpen={false}
-              onOpenVideo={noopOpen}
-            />
-            <ColourGrade content={content.grade} />
-            <AboutSection content={content.about} />
-            <ProcessSection content={content.process} />
-            <ContactSection content={content.contact} />
-            <Footer content={content.footer} />
-          </>
-        ) : (
-          renderSelected()
-        )}
+
+      <div className="cms-preview-stage-wrap">
+        <div
+          className="cms-preview-frame-box"
+          style={{ width: frameWidth, maxWidth: "100%" }}
+        >
+          <iframe
+            ref={iframeRef}
+            src="/preview"
+            title="Live CMS Preview"
+            className="cms-preview-iframe"
+          />
+        </div>
       </div>
     </div>
   );
 }
-

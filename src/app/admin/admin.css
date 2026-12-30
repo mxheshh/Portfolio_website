@@ -951,7 +951,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
   background: var(--cms-panel);
   border-bottom: 1px solid var(--cms-border);
   font-family: var(--font-jetbrains), monospace;
@@ -959,20 +961,85 @@
   color: var(--cms-muted);
 }
 
-.cms-preview-body {
-  max-height: calc(100vh - 155px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  position: relative;
+.cms-preview-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.cms-preview-body nav {
-  position: relative !important;
+.cms-preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.cms-preview-body .reveal {
-  opacity: 1 !important;
-  transform: none !important;
+.cms-vp-group {
+  display: inline-flex;
+  border: 1px solid var(--cms-border-strong);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--cms-input);
+}
+
+.cms-vp-btn {
+  padding: 4px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--cms-muted);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.cms-vp-btn:hover {
+  color: #fffaf0;
+}
+
+.cms-vp-btn.active {
+  background: var(--cms-amber);
+  color: #0b0906;
+  font-weight: 600;
+}
+
+.cms-vp-slider {
+  width: 88px;
+  accent-color: var(--cms-amber);
+  cursor: ew-resize;
+}
+
+.cms-preview-stage-wrap {
+  background: repeating-linear-gradient(
+      45deg,
+      #070709 0,
+      #070709 10px,
+      #0b0b0e 10px,
+      #0b0b0e 20px
+    );
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.cms-preview-frame-box {
+  border: 1px solid var(--cms-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0a0b;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: width 0.2s ease;
+  resize: horizontal;
+  min-width: 320px;
+}
+
+.cms-preview-iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 190px);
+  min-height: 460px;
+  border: 0;
+  background: #0a0a0b;
 }
 
 /* ----- Contact Sheet / Promotion Reels Grid & Modal ----- */

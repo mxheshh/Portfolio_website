@@ -2460,3 +2460,38 @@
       content-visibility: auto;
       contain-intrinsic-size: auto 650px
     }
+
+    /* Admin Live Preview helpers */
+    .cms-preview-stage .reveal {
+      opacity: 1 !important;
+      transform: none !important
+    }
+
+    .cms-preview-no-text,
+    .cms-preview-no-text * {
+      color: transparent !important;
+      text-shadow: none !important
+    }
+
+    .cms-preview-no-text .hero-text,
+    .cms-preview-no-text .vf,
+    .cms-preview-no-text .head,
+    .cms-preview-no-text .card .title,
+    .cms-preview-no-text .card .meta,
+    .cms-preview-no-text .grade-note,
+    .cms-preview-no-text .compare .lbl,
+    .cms-preview-no-text .about .bio,
+    .cms-preview-no-text .steps,
+    .cms-preview-no-text .contact small,
+    .cms-preview-no-text .contact h2,
+    .cms-preview-no-text .contact .mail,
+    .cms-preview-no-text .contact .social,
+    .cms-preview-no-text .marquee,
+    .cms-preview-no-text .stats,
+    .cms-preview-no-text nav ul,
+    .cms-preview-no-text .logo,
+    .cms-preview-no-text .hire,
+    .cms-preview-no-text footer {
+      opacity: 0 !important;
+      pointer-events: none !important
+    }

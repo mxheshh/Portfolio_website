@@ -42,7 +42,7 @@ export default function AdminCmsPage() {
   const [pagesOpen, setPagesOpen] = useState(true);
   const [collapsed, setCollapsed] = useState(false);
   const [content, setContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
-  const [showPreview, setShowPreview] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [requiresPassword, setRequiresPassword] = useState(false);
